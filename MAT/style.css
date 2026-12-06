@@ -24,3 +24,25 @@
 header nav { flex-wrap: wrap; }
 header nav .games-tab { background: #e9dcfa; color: #422558; }
 header nav .games-tab.active { background: #654282; color: white; }
+
+@media (max-width: 710px) {
+  header nav {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+  header nav a {
+    display: grid;
+    place-items: center;
+    min-height: 48px;
+    padding: 6px 3px;
+    font-size: .9rem;
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: anywhere;
+    border: 1px solid #c7d2c2;
+    border-radius: 10px;
+  }
+  header nav .games-tab { border-color: #bda3d2; }
+}
