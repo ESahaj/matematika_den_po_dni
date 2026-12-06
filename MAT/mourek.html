@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kam zmizel Mourek?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:clamp(14px,4vw,48px);background:#fbf5e7;color:#302c32;font:17px/1.5 system-ui,sans-serif}
+main{max-width:920px;margin:auto}header,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}
+h1{font:bold clamp(32px,6vw,66px)/1.04 Georgia,serif;letter-spacing:-.045em;margin:0}
+.counter{flex:none;text-align:center;padding:6px 14px;border:2px solid #383135;border-radius:14px;background:#ffcf74;box-shadow:3px 3px #383135}
+.counter span{display:block;font-size:12px;font-weight:750}.counter strong{font-size:27px}
+.intro{max-width:650px;margin:16px 0 22px}
+.hall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;gap:clamp(6px,2.4vw,28px);padding:clamp(36px,7vw,76px) clamp(10px,3vw,38px) clamp(25px,5vw,48px);border:3px solid #383135;border-radius:24px;box-shadow:0 5px #383135;background:linear-gradient(to top,#bb825c 0 8%,#e2b385 8% 14%,#746052 14% 15%,transparent 15%),repeating-linear-gradient(90deg,#f2ddbc 0 10px,#f7e5cb 10px 21px)}
+.door{position:relative;appearance:none;width:100%;aspect-ratio:.55;padding:0;border:clamp(3px,.65vw,7px) solid #54443b;border-radius:48% 48% 2px 2px / 20% 20% 2px 2px;background:radial-gradient(ellipse at bottom,#a78a70,#463938 80%);perspective:750px;box-shadow:0 4px #453b35;cursor:pointer;touch-action:manipulation}
+.leaf{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;padding-top:25%;border-radius:inherit;background:var(--paint);box-shadow:inset 4px 0 #ffffff30,inset -4px 0 #0002;transform-origin:left center;transition:transform .42s ease}
+.leaf:before{content:"";position:absolute;inset:47% 15% 8%;border:3px double #0005;border-radius:3px;box-shadow:1px 1px #fff5}
+.leaf:after{content:"";position:absolute;right:7%;top:53%;width:10%;aspect-ratio:1;border-radius:50%;background:#ffda83;box-shadow:1px 2px #523f35}
+.number{background:#fff0ce;color:#382e30;border:2px solid #584636;border-radius:50%;width:40%;aspect-ratio:1;display:grid;place-items:center;font:bold clamp(18px,4vw,43px)/1 Georgia,serif}
+.open .leaf{transform:rotateY(-85deg)}.cat{position:absolute;bottom:4%;left:0;right:0;font-size:clamp(32px,8vw,90px);line-height:1.15}
+button:focus-visible{outline:4px solid #1659a2;outline-offset:4px}.door:enabled:hover .leaf{filter:brightness(1.07)}.door:disabled{cursor:default;opacity:1}
+footer{padding-top:20px}#message{margin:0;font-weight:700}#restart{flex:none;border:2px solid #383135;border-radius:22px;background:#fffaf0;color:inherit;padding:9px 15px;font:700 15px system-ui;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.leaf{transition:none}}
+.trail{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}.trail ol{display:contents}.trail li{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#f4dab0;font-weight:700}.trail[hidden]{display:none}th,td{padding:4px 10px;text-align:center}tbody tr:nth-child(odd){background:#f4e4ce}summary{cursor:pointer}</style></head><body><main>
+<nav aria-label="Navigace"><a style="color:inherit" href="./#kvizy">← Zpět na procvičování</a></nav>
+<header><h1>Kam zmizel Mourek?</h1><div class="counter"><span>Počet pokusů</span><strong id="count">0</strong></div></header>
+<p class="intro">Každý den můžeš otevřít jedny dveře. Když Mourka nenajdeš, v noci se přesune o jedny dveře doleva nebo doprava. Na kraji má jedinou cestu – zpátky ke středu. <strong>Dokážeš ho pokaždé najít do čtyř pokusů?</strong></p>
+<div class="hall" role="group" aria-label="Čtvery dveře v chodbě"></div>
+<footer><p id="message" role="status"></p><button id="restart">Nová hra</button></footer><section class="trail" hidden><strong>Tvoje pokusy</strong><ol id="guesses" aria-label="Postupně otevřené dveře"></ol></section><details hidden id="review" style="margin-top:1rem"><summary>Záznam poslední hry</summary><table><thead><tr><th>Pokus</th><th>Otevřené dveře</th><th>Mourkova skrýš</th></tr></thead><tbody id="rows"></tbody></table></details></main>
+<script>
+const hall = document.querySelector('.hall');
+const message = document.querySelector('#message');
+const count = document.querySelector('#count');
+const trail = document.querySelector('.trail');
+const guesses = document.querySelector('#guesses');
+const colors = ['#56a89b', '#e6aa50', '#cc7466', '#8395c2'];
+const doors = colors.map((color, index) => {
+  const button = document.createElement('button');
+  button.className = 'door';
+  button.style.setProperty('--paint', color);
+  button.setAttribute('aria-label', 'Otevřít dveře číslo ' + (index + 1));
+  button.innerHTML = '<span class="cat" aria-hidden="true"></span><span class="leaf" aria-hidden="true"><span class="number">' + (index + 1) + '</span></span>';
+  button.addEventListener('click', () => openDoor(index));
+  hall.append(button);
+  return button;
+});
+let cat, attempts, locked, timer;
+function promptForDoor() {
+  const day = attempts + 1;
+  return 'Den ' + day + ' · Které dveře otevřeš?';
+}
+const storageKey = 'mourek-last-round-v1';
+let moves = [];
+function showRecord(record) {
+  if (!Array.isArray(record) || !record.length) return;
+  const rows = document.querySelector('#rows');
+  rows.replaceChildren();
+  record.forEach(([door, hidingPlace], i) => {
+    const row = rows.insertRow();
+    for (const value of [i + 1, door, hidingPlace]) row.insertCell().textContent = value;
+  });
+  document.querySelector('#review').hidden = false;
+}
+try { showRecord(JSON.parse(localStorage.getItem(storageKey))); } catch {}
+function lockDoors(value) {
+  locked = value;
+  doors.forEach(door => { door.disabled = value; });
+}
+function newGame() {
+  showRecord(moves);
+  moves = [];
+  clearTimeout(timer);
+  cat = Math.floor(Math.random() * doors.length);
+  attempts = 0;
+  guesses.replaceChildren();
+  trail.hidden = true;
+  count.textContent = '0';
+  for (const door of doors) {
+    door.classList.remove('open');
+    door.querySelector('.cat').textContent = '';
+  }
+  lockDoors(false);
+  message.textContent = promptForDoor();
+}
+function openDoor(index) {
+  if (locked || doors[index].disabled) return;
+  lockDoors(true);
+  count.textContent = ++attempts;
+  moves.push([index + 1, cat + 1]);
+  try { localStorage.setItem(storageKey, JSON.stringify(moves)); } catch {}
+  const guess = document.createElement('li');
+  guess.textContent = index + 1;
+  guesses.append(guess);
+  trail.hidden = false;
+  const door = doors[index];
+  door.classList.add('open');
+  if (index === cat) {
+    showRecord(moves);
+    door.querySelector('.cat').textContent = '🐈';
+    message.textContent = 'Mňau! Mourek je za dveřmi číslo ' + (index + 1) + '. Podařilo se ti ho najít na ' + attempts + '. pokus!';
+    return;
+  }
+  message.textContent = 'Tady je prázdno…';
+  timer = setTimeout(() => {
+    door.classList.remove('open');
+    message.textContent = 'Přichází noc. Mourek mění skrýš.';
+    timer = setTimeout(() => {
+      const neighbors = [cat - 1, cat + 1].filter(i => i >= 0 && i < doors.length);
+      cat = neighbors[Math.floor(Math.random() * neighbors.length)];
+      lockDoors(false);
+      message.textContent = promptForDoor();
+    }, 780);
+  }, 1050);
+}
+document.querySelector('#restart').addEventListener('click', () => newGame());
+newGame();
+</script></body></html>

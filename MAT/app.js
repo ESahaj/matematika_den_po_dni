@@ -60,7 +60,7 @@ function modeMenu(group){
 }
 const formulas=[['obsah trojúhelníku','a · vₐ / 2','a · vₐ','2 · (a + vₐ)'],['obvod obdélníku','2 · (a + b)','a · b','a + b'],['objem krychle','a³','6 · a²','3 · a'],['obsah kruhu','π · r²','2 · π · r','π · d'],['objem kvádru','a · b · c','2 · (ab + bc + ac)','a + b + c'],['obvod čtverce','4 · a','a²','2 · a']];
 function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function quizMenu(){main.innerHTML='<h1>Procvičování</h1><p>Vyber si téma. V každém kvízu tě čeká pět otázek.</p><div class="tiles">'+topics.map((t,i)=>'<button class="tile" data-topic="'+i+'"><em>'+['↔','ƒ','%'][i]+'</em><strong>'+t+'</strong></button>').join('')+'</div>';document.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>+b.dataset.topic===0?unitMenu():quiz(+b.dataset.topic))}
+function quizMenu(){main.innerHTML='<h1>Procvičování</h1><p>Vyber si téma. V každém kvízu tě čeká pět otázek.</p><div class="tiles">'+topics.map((t,i)=>'<button class="tile" data-topic="'+i+'"><em>'+['↔','ƒ','%'][i]+'</em><strong>'+t+'</strong></button>').join('')+'<a class="tile" href="mourek.html"><em aria-hidden="true">🐾</em><strong>Kam zmizel Mourek?</strong><p>Logická hra se čtyřmi dveřmi.</p></a></div>';document.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>+b.dataset.topic===0?unitMenu():quiz(+b.dataset.topic))}
 const unitScales={
  'Délka':[['km',1000],['m',1],['dm',0.1],['cm',0.01],['mm',0.001]],
  'Obsah':[['km²',1e6],['ha',1e4],['a',100],['m²',1],['dm²',0.01],['cm²',1e-4],['mm²',1e-6]],
