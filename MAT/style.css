@@ -13,3 +13,10 @@
 .task-picture{display:block;width:auto;max-width:100%;height:auto;max-height:68vh;object-fit:contain;margin:12px auto 18px}.picture-editor{margin:12px 0 20px}.picture-editor .task-picture{max-height:320px}.picture-editor input[type=file]{min-width:0}.picture-editor span[role=status]{display:block}
 
 .exam-countdown{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 20px;margin:12px 0 20px;padding:14px 18px;border:1px solid #d5ab52;border-radius:12px;background:#fff0c8;color:#593c10;text-decoration:none}.exam-countdown b{font-size:1.2rem}.exam-countdown span{font-size:.92rem;text-decoration:underline}.week button.exam-day{color:#4b2d06;background:#ffcf70;border:2px solid #8e5c15;font-weight:800}.exam-day sup{font-size:.62em}.exam-legend{color:#70460c;font-weight:650}
+
+@media (min-width: 711px) {
+  .home-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.games-tile { background: #e9dcfa; border-color: #bda3d2; color: #422558; }
+.games-tile em { background: #654282; color: white; }
+.games-tile:hover { box-shadow: 0 2px 0 #654282; }
