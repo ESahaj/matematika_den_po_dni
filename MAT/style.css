@@ -20,3 +20,7 @@
 .games-tile { background: #e9dcfa; border-color: #bda3d2; color: #422558; }
 .games-tile em { background: #654282; color: white; }
 .games-tile:hover { box-shadow: 0 2px 0 #654282; }
+
+header nav { flex-wrap: wrap; }
+header nav .games-tab { background: #e9dcfa; color: #422558; }
+header nav .games-tab.active { background: #654282; color: white; }
