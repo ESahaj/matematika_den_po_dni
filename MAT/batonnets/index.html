@@ -35,6 +35,7 @@ legend{font-weight:700}fieldset label{display:inline-flex;align-items:center;pad
 <h1>Bâtonnets</h1>
 <p>Na stole je 20 tyčinek. Střídejte se po tazích a pokaždé vezměte 1, 2 nebo 3 tyčinky. <strong>Kdo vezme poslední, prohrává.</strong></p>
 <fieldset><legend>S kým hraješ?</legend><label><input type="radio" name="mode" value="pc" checked> Proti počítači</label><label><input type="radio" name="mode" value="human"> Proti člověku</label></fieldset>
+<fieldset id="starter"><legend>Kdo začíná?</legend><label><input type="radio" name="first" value="1" checked> Já</label><label><input type="radio" name="first" value="2"> Počítač</label></fieldset>
 <div class="board"><div class="line"><strong id="turn"></strong><span>Na stole zbývá <b id="count"></b></span></div><div id="rack" aria-hidden="true"></div></div>
 <h2>Kolik tyčinek vezmeš?</h2>
 <div class="moves"><button data-take="1">1 tyčinku</button><button data-take="2">2 tyčinky</button><button data-take="3">3 tyčinky</button></div>
@@ -47,6 +48,7 @@ const message = document.querySelector('#message');
 const buttons = Array.from(document.querySelectorAll('[data-take]'));
 const total = 20;
 const modes = Array.from(document.querySelectorAll('input[name="mode"]'));
+const starters = Array.from(document.querySelectorAll('input[name="first"]'));
 let remaining, player, mode, computerTimer;
 function isComputerTurn() {
   return mode === 'pc' && player === 2;
@@ -79,6 +81,9 @@ function take(amount) {
     return;
   }
   message.textContent = playerName(previous) + ' – odebráno: ' + amount + '.';
+  scheduleComputerTurn();
+}
+function scheduleComputerTurn() {
   if (isComputerTurn()) {
     computerTimer = setTimeout(() => {
       const winningMove = (remaining - 1) % 4;
@@ -91,12 +96,17 @@ function newGame() {
   clearTimeout(computerTimer);
   mode = modes.find(option => option.checked).value;
   remaining = total;
-  player = 1;
-  message.textContent = mode === 'pc' ? 'Začínáš. Kolik tyčinek vezmeš?' : 'Začíná hráč 1.';
+  document.querySelector('#starter').hidden = mode !== 'pc';
+  player = mode === 'pc' ? Number(starters.find(option => option.checked).value) : 1;
+  message.textContent = isComputerTurn() ? 'Začíná počítač.' : greeting();
   render();
+  scheduleComputerTurn();
+}
+function greeting() {
+  return mode === 'pc' ? 'Začínáš. Kolik tyčinek vezmeš?' : 'Začíná hráč 1.';
 }
 buttons.forEach(button => button.addEventListener('click', () => { if (!isComputerTurn()) take(Number(button.dataset.take)); }));
-modes.forEach(option => option.addEventListener('change', newGame));
+[...modes, ...starters].forEach(option => option.addEventListener('change', newGame));
 document.querySelector('#restart').addEventListener('click', newGame);
 newGame();
 </script></body></html>
