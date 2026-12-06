@@ -11,3 +11,5 @@
 .unit-stop.core-time{font-size:1.35em;font-weight:800;box-shadow:0 2px 0 #9c87af}.unit-stop.extra-time{font-size:.92em}.unit-stop.extra-time:not(.departure):not(.destination){background:#f3f2eb;color:#545a50;border-color:#d4d8cb}
 
 .task-picture{display:block;width:auto;max-width:100%;height:auto;max-height:68vh;object-fit:contain;margin:12px auto 18px}.picture-editor{margin:12px 0 20px}.picture-editor .task-picture{max-height:320px}.picture-editor input[type=file]{min-width:0}.picture-editor span[role=status]{display:block}
+
+.exam-countdown{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 20px;margin:12px 0 20px;padding:14px 18px;border:1px solid #d5ab52;border-radius:12px;background:#fff0c8;color:#593c10;text-decoration:none}.exam-countdown b{font-size:1.2rem}.exam-countdown span{font-size:.92rem;text-decoration:underline}.week button.exam-day{color:#4b2d06;background:#ffcf70;border:2px solid #8e5c15;font-weight:800}.exam-day sup{font-size:.62em}.exam-legend{color:#70460c;font-weight:650}

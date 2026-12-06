@@ -4,7 +4,23 @@ const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Prague',year:'
 const fmt=(key,opts)=>new Date(key+'T12:00:00Z').toLocaleDateString('cs-CZ',{timeZone:'UTC',...opts});
 const keyOf=d=>d.toISOString().slice(0,10);
 let selected=today(), month=selected.slice(0,7);
-function home(){main.innerHTML='<section class="hero"><div class="art" aria-hidden="true"><i>α + β</i></div><h1>Matematika<br><i>den po dni</i><br>k přijímačkám</h1><a class="button" href="#dnes">Otevřít dnešní úlohy →</a></section><h2>Kam se pustíš?</h2><div class="tiles"><a class="tile" href="#kalendar"><em aria-hidden="true">▦</em><span>↗</span><strong>Kalendář úloh</strong><p>Tři zadání na den, každé s postupnou nápovědou.</p></a><a class="tile" href="#kvizy"><em aria-hidden="true">%</em><span>↗</span><strong>Procvičování</strong><p>Krátké kvízy na jednotky, vzorce a procenta.</p></a></div>'}
+const examDay='2027-04-12';
+function countdownMessage(day){
+ const days=(Date.parse(examDay)-Date.parse(day))/86400000;
+ if(days===0)return 'Dnes jsou přijímačky!';
+ if(days<0)return 'První termín přijímaček proběhl.';
+ return 'Do přijímaček '+(days===1?'zbývá 1 den':days<5?'zbývají '+days+' dny':'zbývá '+days+' dní');
+}
+function countdown(){
+ return '<a class="exam-countdown" href="#prijimacky"><b data-countdown>'+countdownMessage(today())+'</b><span>12. dubna 2027 · Zobrazit v kalendáři →</span></a>';
+}
+function refreshCountdown(){
+ const el=document.querySelector('[data-countdown]');
+ if(el)el.textContent=countdownMessage(today());
+}
+setInterval(refreshCountdown,30000);
+document.addEventListener('visibilitychange',refreshCountdown);
+function home(){main.innerHTML='<section class="hero"><div class="art" aria-hidden="true"><i>α + β</i></div><h1>Matematika<br><i>den po dni</i><br>k přijímačkám</h1><a class="button" href="#dnes">Otevřít dnešní úlohy →</a></section>'+countdown()+'<h2>Kam se pustíš?</h2><div class="tiles"><a class="tile" href="#kalendar"><em aria-hidden="true">▦</em><span>↗</span><strong>Kalendář úloh</strong><p>Tři zadání na den, každé s postupnou nápovědou.</p></a><a class="tile" href="#kvizy"><em aria-hidden="true">%</em><span>↗</span><strong>Procvičování</strong><p>Krátké kvízy na jednotky, vzorce a procenta.</p></a></div>'}
 function sourceNote(q){
  const parts=['Citace (číslo testu): '+(q.testCode?esc(q.testCode):'neuvedeno')];
  if(q.source)parts.push(esc(q.source));
@@ -14,9 +30,9 @@ function sourceNote(q){
 function calendar(){
  let start=new Date(month+'-01T12:00:00Z'), end=new Date(start);end.setUTCMonth(end.getUTCMonth()+1,0);
  let cells=['Po','Út','St','Čt','Pá','So','Ne'].map(x=>'<small>'+x+'</small>').join('')+'<i></i>'.repeat((start.getUTCDay()+6)%7);
- for(let i=1;i<=end.getUTCDate();i++){const k=month+'-'+String(i).padStart(2,'0');cells+='<button data-day="'+k+'" '+(data[k]&&k<=today()?'':'disabled')+' class="'+(k===selected?'selected ':'')+(k===today()?'today':'')+'" aria-label="'+fmt(k,{dateStyle:'long'})+'">'+i+'</button>'}
+ for(let i=1;i<=end.getUTCDate();i++){const k=month+'-'+String(i).padStart(2,'0');cells+='<button data-day="'+k+'" '+((k===examDay || (data[k]&&k<=today()))?'':'disabled')+' class="'+(k===examDay?'exam-day ':'')+(k===selected?'selected ':'')+(k===today()?'today':'')+'" aria-label="'+fmt(k,{dateStyle:'long'})+(k===examDay?' – přijímací zkoušky':'')+'">'+i+(k===examDay?'<sup aria-hidden="true">★</sup>':'')+'</button>'}
  const tasks=selected<=today()?data[selected]:null;
- main.innerHTML='<h1>Kalendář úloh</h1><div class="layout"><aside class="panel"><div class="row"><button id="prev" aria-label="Předchozí měsíc">‹</button><b>'+fmt(month+'-01',{month:'long',year:'numeric'})+'</b><button id="next" aria-label="Další měsíc">›</button></div><div class="week">'+cells+'</div><p class="muted">Barevné dny obsahují otevřené úlohy.</p><button id="reset">Dnes</button></aside><section><h2 style="margin-top:0">'+fmt(selected,{weekday:'long',day:'numeric',month:'long'})+'</h2>'+(tasks?tasks.map((q,i)=>'<article class="problem"><small>Úloha '+(i+1)+' ze 3</small><h3>'+esc(q.text)+'</h3>'+(q.image?'<img class="task-picture" src="'+esc(q.image)+'" alt="'+esc(q.imageAlt||'Obrázek k úloze '+(i+1))+'">':'')+sourceNote(q)+'<div class="actions"><button data-hint>Nápověda</button><button data-result aria-expanded="false">Výsledek</button></div><div class="hint" aria-live="polite"></div><div class="answer" hidden><strong>Výsledek</strong> · '+esc(q.result)+'</div></article>').join(''):'<p class="panel">Na tento den zatím nejsou dostupné úlohy.</p>')+'</section></div>';
+ main.innerHTML='<h1>Kalendář úloh</h1>'+countdown()+'<div class="layout"><aside class="panel"><div class="row"><button id="prev" aria-label="Předchozí měsíc">‹</button><b>'+fmt(month+'-01',{month:'long',year:'numeric'})+'</b><button id="next" aria-label="Další měsíc">›</button></div><div class="week">'+cells+'</div><p class="muted">Barevné dny obsahují otevřené úlohy.</p>'+(month===examDay.slice(0,7)?'<p class="exam-legend">★ 12. dubna · Přijímací zkoušky</p>':'')+'<button id="reset">Dnes</button></aside><section><h2 style="margin-top:0">'+fmt(selected,{weekday:'long',day:'numeric',month:'long'})+'</h2>'+(selected===examDay?'<p class="exam-legend">★ První termín přijímacích zkoušek</p>':'')+(tasks?tasks.map((q,i)=>'<article class="problem"><small>Úloha '+(i+1)+' ze 3</small><h3>'+esc(q.text)+'</h3>'+(q.image?'<img class="task-picture" src="'+esc(q.image)+'" alt="'+esc(q.imageAlt||'Obrázek k úloze '+(i+1))+'">':'')+sourceNote(q)+'<div class="actions"><button data-hint>Nápověda</button><button data-result aria-expanded="false">Výsledek</button></div><div class="hint" aria-live="polite"></div><div class="answer" hidden><strong>Výsledek</strong> · '+esc(q.result)+'</div></article>').join(''):'<p class="panel">Na tento den zatím nejsou dostupné úlohy.</p>')+'</section></div>';
  for(const [id,n] of [['prev',-1],['next',1]])document.getElementById(id).onclick=()=>{start.setUTCMonth(start.getUTCMonth()+n);month=keyOf(start).slice(0,7);calendar()};
  document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{selected=b.dataset.day;calendar()});
  document.querySelector('#reset').onclick=()=>{selected=today();month=selected.slice(0,7);calendar()};
@@ -183,5 +199,7 @@ function quiz(t,group=null,mode=null){
  main.innerHTML='<h1>'+topics[t]+'</h1><section class="problem"><small>Otázka '+(index+1)+' z 5</small><h3>'+title+'</h3><div class="choices">'+shuffle(options).map(v=>'<button>'+v+'</button>').join('')+'</div><p id="feedback" aria-live="polite"></p><button id="continue" hidden>'+(index===4?'Vyhodnotit':'Další otázka →')+'</button></section>';
  const btns=[...document.querySelectorAll('.choices button')];btns.forEach(b=>b.onclick=()=>{const ok=b.textContent===options[0];if(ok)score++;btns.forEach(c=>{c.disabled=true;if(c.textContent===options[0])c.classList.add('correct')});if(!ok)b.classList.add('wrong');document.querySelector('#feedback').textContent=ok?'Správně!':'Správná odpověď je '+options[0]+'.';document.querySelector('#continue').hidden=false});document.querySelector('#continue').onclick=()=>{index++;show()}}
  show()}
-function route(){let h=location.hash.slice(1)||'uvod';if(h==='dnes'){selected=today();month=selected.slice(0,7);h='kalendar'}document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+h));if(h==='kalendar')calendar();else if(h==='kvizy')quizMenu();else home();window.scrollTo(0,0)}
+function route(){let h=location.hash.slice(1)||'uvod';if(h==='prijimacky'){selected=examDay;month=examDay.slice(0,7);h='kalendar'}if(h==='dnes'){selected=today();month=selected.slice(0,7);h='kalendar'}document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+h));if(h==='kalendar')calendar();else if(h==='kvizy')quizMenu();else home();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);route();
+
+document.addEventListener('click',e=>{if(location.hash==='#prijimacky' && e.target.closest('.exam-countdown'))route()});
