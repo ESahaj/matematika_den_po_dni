@@ -33,8 +33,13 @@ legend{font-weight:700}fieldset label{display:inline-flex;align-items:center;pad
 <body><main>
 <a href="../#hry">← Zpět na hry</a>
 <h1>Bâtonnets</h1>
-<p>Na stole je 20 tyčinek. Střídejte se po tazích a pokaždé vezměte 1, 2 nebo 3 tyčinky. <strong>Kdo vezme poslední, prohrává.</strong></p>
+<p>Střídejte se po tazích a pokaždé vezměte 1, 2 nebo 3 tyčinky. <strong>Kdo vezme poslední, prohrává.</strong></p>
 <fieldset><legend>S kým hraješ?</legend><label><input type="radio" name="mode" value="pc" checked> Proti počítači</label><label><input type="radio" name="mode" value="human"> Proti člověku</label></fieldset>
+<fieldset><legend>S kolika dřívky chceš hrát?</legend>
+<label><input type="radio" name="total" value="18"> 18</label>
+<label><input type="radio" name="total" value="20" checked> 20</label>
+<label><input type="radio" name="total" value="21"> 21</label>
+</fieldset>
 <fieldset id="starter"><legend>Kdo začíná?</legend><label><input type="radio" name="first" value="1" checked> Já</label><label><input type="radio" name="first" value="2"> Počítač</label></fieldset>
 <div class="board"><div class="line"><strong id="turn"></strong><span>Na stole zbývá <b id="count"></b></span></div><div id="rack" aria-hidden="true"></div></div>
 <h2>Kolik tyčinek vezmeš?</h2>
@@ -46,7 +51,7 @@ const turn = document.querySelector('#turn');
 const count = document.querySelector('#count');
 const message = document.querySelector('#message');
 const buttons = Array.from(document.querySelectorAll('[data-take]'));
-const total = 20;
+const totals = Array.from(document.querySelectorAll('input[name="total"]'));
 const modes = Array.from(document.querySelectorAll('input[name="mode"]'));
 const starters = Array.from(document.querySelectorAll('input[name="first"]'));
 let remaining, player, mode, computerTimer;
@@ -57,10 +62,14 @@ function playerName(number) {
   if (mode === 'human') return 'Hráč ' + number;
   return number === 1 ? 'Ty' : 'Počítač';
 }
-for (let i = 0; i < total; i++) {
-  const stick = document.createElement('span');
-  stick.className = 'stick';
-  rack.append(stick);
+function prepareRack(total) {
+  rack.replaceChildren();
+  rack.style.gridTemplateColumns = 'repeat(' + Math.ceil(total / 2) + ', minmax(0, 1fr))';
+  for (let i = 0; i < total; i++) {
+    const stick = document.createElement('span');
+    stick.className = 'stick';
+    rack.append(stick);
+  }
 }
 function render() {
   count.textContent = remaining;
@@ -95,7 +104,8 @@ function scheduleComputerTurn() {
 function newGame() {
   clearTimeout(computerTimer);
   mode = modes.find(option => option.checked).value;
-  remaining = total;
+  remaining = Number(totals.find(option => option.checked).value);
+  prepareRack(remaining);
   document.querySelector('#starter').hidden = mode !== 'pc';
   player = mode === 'pc' ? Number(starters.find(option => option.checked).value) : 1;
   message.textContent = isComputerTurn() ? 'Začíná počítač.' : greeting();
@@ -106,7 +116,7 @@ function greeting() {
   return mode === 'pc' ? 'Začínáš. Kolik tyčinek vezmeš?' : 'Začíná hráč 1.';
 }
 buttons.forEach(button => button.addEventListener('click', () => { if (!isComputerTurn()) take(Number(button.dataset.take)); }));
-[...modes, ...starters].forEach(option => option.addEventListener('change', newGame));
+[...modes, ...starters, ...totals].forEach(option => option.addEventListener('change', newGame));
 document.querySelector('#restart').addEventListener('click', newGame);
 newGame();
 </script></body></html>
