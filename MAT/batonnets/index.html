@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bâtonnets · Hry a logické úlohy</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#173c31;background:#f8f6ed;font:17px/1.5 "Avenir Next","Segoe UI",sans-serif}
+main{width:min(100%,820px);margin:auto;padding:clamp(16px,4vw,36px)}
+a{display:inline-block;color:#573671;font-weight:650;text-underline-offset:4px}
+h1{font:normal clamp(44px,9vw,74px)/1 Georgia,serif;margin:28px 0 8px}
+p{margin:8px 0 18px}
+.board{padding:clamp(16px,4vw,32px);border-radius:20px;background:#193f34;color:#fff9e6}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#turn{font-weight:750;background:#f4d786;color:#382d16;border-radius:20px;padding:5px 14px}
+#turn.second{background:#e5caf8;color:#402756}
+#rack{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:16px 3px;padding:20px 4px;margin-top:16px;background:#102f26;border-radius:12px}
+.stick{display:block;justify-self:center;width:clamp(10px,2.1vw,17px);height:clamp(56px,12vw,86px);border-radius:5px;background:linear-gradient(90deg,#c2945a,#f3d9a1 35%,#e1ba7b 74%,#b3824c);box-shadow:2px 3px 2px #071e16}
+.stick.taken{visibility:hidden}
+h2{font:normal 24px Georgia,serif;margin:20px 0 10px}
+.moves{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+button{color:#173c31;line-height:1.3;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.moves button{padding:10px 4px;border:1px solid #b9c9b9;border-radius:12px;background:#fffdf6;min-height:50px}
+.moves button:enabled:hover{background:#e2eadc}
+button:disabled{opacity:.42;cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid #8761aa;outline-offset:3px}
+#restart{padding:8px 16px;border:1px solid #bda3d2;border-radius:20px;background:#e9dcfa}
+#message{min-height:1.6em}
+</style></head>
+<body><main>
+<a href="../#hry">← Zpět na hry</a>
+<h1>Bâtonnets</h1>
+<p>Na stole je 20 tyčinek. Střídejte se po tazích a pokaždé vezměte 1, 2 nebo 3 tyčinky. <strong>Kdo vezme poslední, prohrává.</strong></p>
+<div class="board"><div class="line"><strong id="turn"></strong><span>Na stole zbývá <b id="count"></b></span></div><div id="rack" aria-hidden="true"></div></div>
+<h2>Kolik tyčinek vezmeš?</h2>
+<div class="moves"><button data-take="1">1 tyčinku</button><button data-take="2">2 tyčinky</button><button data-take="3">3 tyčinky</button></div>
+<p id="message" role="status"></p><button id="restart">Nová hra</button>
+</main><script>
+const rack = document.querySelector('#rack');
+const turn = document.querySelector('#turn');
+const count = document.querySelector('#count');
+const message = document.querySelector('#message');
+const buttons = Array.from(document.querySelectorAll('[data-take]'));
+const total = 20;
+let remaining, player;
+for (let i = 0; i < total; i++) {
+  const stick = document.createElement('span');
+  stick.className = 'stick';
+  rack.append(stick);
+}
+function render() {
+  count.textContent = remaining;
+  turn.textContent = remaining ? 'Na tahu je hráč ' + player : 'Vyhrává hráč ' + player;
+  turn.classList.toggle('second', player === 2);
+  Array.from(rack.children).forEach((stick, index) => stick.classList.toggle('taken', index >= remaining));
+  buttons.forEach(button => button.disabled = Number(button.dataset.take) > remaining);
+}
+function take(amount) {
+  if (!Number.isInteger(amount) || amount < 1 || amount > 3 || amount > remaining) return;
+  const previous = player;
+  remaining -= amount;
+  player = 3 - player;
+  render();
+  const taken = ['','1 tyčinku','2 tyčinky','3 tyčinky'][amount];
+  message.textContent = remaining
+    ? 'Hráč ' + previous + ' vzal ' + taken + '. Na tahu je hráč ' + player + '.'
+    : 'Hráč ' + previous + ' vzal poslední tyčinku. Vyhrává hráč ' + player + '!';
+}
+function newGame() {
+  remaining = total;
+  player = 1;
+  message.textContent = 'Začíná hráč 1.';
+  render();
+}
+buttons.forEach(button => button.addEventListener('click', () => take(Number(button.dataset.take))));
+document.querySelector('#restart').addEventListener('click', newGame);
+newGame();
+</script></body></html>
