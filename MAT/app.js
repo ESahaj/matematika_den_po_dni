@@ -20,7 +20,7 @@ function refreshCountdown(){
 }
 setInterval(refreshCountdown,30000);
 document.addEventListener('visibilitychange',refreshCountdown);
-function home(){main.innerHTML='<section class="hero"><div class="art" aria-hidden="true"><i>α + β</i></div><h1>Matematika<br><i>den po dni</i><br>k přijímačkám</h1><a class="button" href="#dnes">Otevřít dnešní úlohy →</a></section>'+countdown()+'<h2>Kam se pustíš?</h2><div class="tiles"><a class="tile" href="#kalendar"><em aria-hidden="true">▦</em><span>↗</span><strong>Kalendář úloh</strong><p>Tři zadání na den, každé s postupnou nápovědou.</p></a><a class="tile" href="#kvizy"><em aria-hidden="true">%</em><span>↗</span><strong>Procvičování</strong><p>Krátké kvízy na jednotky, vzorce a procenta.</p></a></div>'}
+function home(){main.innerHTML='<section class="hero"><div class="art" aria-hidden="true"><i>α + β</i></div><h1>Matematika<br><i>den po dni</i><br>k přijímačkám</h1><a class="button" href="#dnes">Otevřít dnešní úlohy →</a></section>'+countdown()+'<h2>Kam se pustíš?</h2><div class="tiles"><a class="tile" href="#kalendar"><em aria-hidden="true">▦</em><span>↗</span><strong>Kalendář úloh</strong><p>Tři zadání na den, každé s postupnou nápovědou.</p></a><a class="tile" href="#kvizy"><em aria-hidden="true">%</em><span>↗</span><strong>Procvičování</strong><p>Krátké kvízy na jednotky, vzorce a procenta.</p></a><a class="tile" href="#hry"><em aria-hidden="true">♟</em><span>↗</span><strong>Hry</strong><p>Logické hry a hlavolamy.</p></a></div>'}
 function sourceNote(q){
  const parts=['Citace (číslo testu): '+(q.testCode?esc(q.testCode):'neuvedeno')];
  if(q.source)parts.push(esc(q.source));
@@ -60,7 +60,10 @@ function modeMenu(group){
 }
 const formulas=[['obsah trojúhelníku','a · vₐ / 2','a · vₐ','2 · (a + vₐ)'],['obvod obdélníku','2 · (a + b)','a · b','a + b'],['objem krychle','a³','6 · a²','3 · a'],['obsah kruhu','π · r²','2 · π · r','π · d'],['objem kvádru','a · b · c','2 · (ab + bc + ac)','a + b + c'],['obvod čtverce','4 · a','a²','2 · a']];
 function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function quizMenu(){main.innerHTML='<h1>Procvičování</h1><p>Vyber si téma. V každém kvízu tě čeká pět otázek.</p><div class="tiles">'+topics.map((t,i)=>'<button class="tile" data-topic="'+i+'"><em>'+['↔','ƒ','%'][i]+'</em><strong>'+t+'</strong></button>').join('')+'<a class="tile" href="mourek.html"><em aria-hidden="true">🐾</em><strong>Kam zmizel Mourek?</strong><p>Logická hra se čtyřmi dveřmi.</p></a></div>';document.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>+b.dataset.topic===0?unitMenu():quiz(+b.dataset.topic))}
+function gamesMenu() {
+  main.innerHTML = '<h1>Hry</h1><div class="tiles"><a class="tile" href="mourek.html"><em aria-hidden="true">🐾</em><strong>Kam zmizel Mourek?</strong><p>Logická hra se čtyřmi dveřmi.</p></a></div>';
+}
+function quizMenu(){main.innerHTML='<h1>Procvičování</h1><p>Vyber si téma. V každém kvízu tě čeká pět otázek.</p><div class="tiles">'+topics.map((t,i)=>'<button class="tile" data-topic="'+i+'"><em>'+['↔','ƒ','%'][i]+'</em><strong>'+t+'</strong></button>').join('')+'</div>';document.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>+b.dataset.topic===0?unitMenu():quiz(+b.dataset.topic))}
 const unitScales={
  'Délka':[['km',1000],['m',1],['dm',0.1],['cm',0.01],['mm',0.001]],
  'Obsah':[['km²',1e6],['ha',1e4],['a',100],['m²',1],['dm²',0.01],['cm²',1e-4],['mm²',1e-6]],
@@ -199,7 +202,7 @@ function quiz(t,group=null,mode=null){
  main.innerHTML='<h1>'+topics[t]+'</h1><section class="problem"><small>Otázka '+(index+1)+' z 5</small><h3>'+title+'</h3><div class="choices">'+shuffle(options).map(v=>'<button>'+v+'</button>').join('')+'</div><p id="feedback" aria-live="polite"></p><button id="continue" hidden>'+(index===4?'Vyhodnotit':'Další otázka →')+'</button></section>';
  const btns=[...document.querySelectorAll('.choices button')];btns.forEach(b=>b.onclick=()=>{const ok=b.textContent===options[0];if(ok)score++;btns.forEach(c=>{c.disabled=true;if(c.textContent===options[0])c.classList.add('correct')});if(!ok)b.classList.add('wrong');document.querySelector('#feedback').textContent=ok?'Správně!':'Správná odpověď je '+options[0]+'.';document.querySelector('#continue').hidden=false});document.querySelector('#continue').onclick=()=>{index++;show()}}
  show()}
-function route(){let h=location.hash.slice(1)||'uvod';if(h==='prijimacky'){selected=examDay;month=examDay.slice(0,7);h='kalendar'}if(h==='dnes'){selected=today();month=selected.slice(0,7);h='kalendar'}document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+h));if(h==='kalendar')calendar();else if(h==='kvizy')quizMenu();else home();window.scrollTo(0,0)}
+function route(){let h=location.hash.slice(1)||'uvod';if(h==='prijimacky'){selected=examDay;month=examDay.slice(0,7);h='kalendar'}if(h==='dnes'){selected=today();month=selected.slice(0,7);h='kalendar'}document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+h));if(h==='kalendar')calendar();else if(h==='kvizy')quizMenu();else if(h==='hry')gamesMenu();else home();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);route();
 
 document.addEventListener('click',e=>{if(location.hash==='#prijimacky' && e.target.closest('.exam-countdown'))route()});
