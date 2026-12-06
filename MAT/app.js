@@ -20,7 +20,7 @@ function refreshCountdown(){
 }
 setInterval(refreshCountdown,30000);
 document.addEventListener('visibilitychange',refreshCountdown);
-function home(){main.innerHTML='<section class="hero"><div class="art" aria-hidden="true"><i>α + β</i></div><h1>Matematika<br><i>den po dni</i><br>k přijímačkám</h1><a class="button" href="#dnes">Otevřít dnešní úlohy →</a></section>'+countdown()+'<h2>Kam se pustíš?</h2><div class="tiles home-tiles"><a class="tile" href="#kalendar"><em aria-hidden="true">▦</em><span>↗</span><strong>Kalendář úloh</strong><p>Tři zadání na den, každé s postupnou nápovědou.</p></a><a class="tile" href="#kvizy"><em aria-hidden="true">%</em><span>↗</span><strong>Procvičování</strong><p>Krátké kvízy na jednotky, vzorce a procenta.</p></a><a class="tile games-tile" href="#hry"><em aria-hidden="true">♟</em><span>↗</span><strong>HRY a LOGICKÉ ÚLOHY</strong><p>Kam zmizel Mourek?</p></a></div>'}
+function home(){main.innerHTML='<section class="hero"><div class="art" aria-hidden="true"><i>α + β</i></div><h1>Matematika<br><i>den po dni</i><br>k přijímačkám</h1><a class="button" href="#dnes">Otevřít dnešní úlohy →</a></section>'+countdown()+'<h2>Kam se pustíš?</h2><div class="tiles home-tiles"><a class="tile" href="#kalendar"><em aria-hidden="true">▦</em><span>↗</span><strong>Kalendář úloh</strong><p>Tři zadání na den, každé s postupnou nápovědou.</p></a><a class="tile" href="#kvizy"><em aria-hidden="true">%</em><span>↗</span><strong>Procvičování</strong><p>Krátké kvízy na jednotky, vzorce a procenta.</p></a><a class="tile games-tile" href="#hry"><em aria-hidden="true">♟</em><span>↗</span><strong>HRY a LOGICKÉ ÚLOHY</strong><p>Mourek, houpačka a tangramy.</p></a></div>'}
 function sourceNote(q){
  const parts=['Citace (číslo testu): '+(q.testCode?esc(q.testCode):'neuvedeno')];
  if(q.source)parts.push(esc(q.source));
@@ -61,7 +61,16 @@ function modeMenu(group){
 const formulas=[['obsah trojúhelníku','a · vₐ / 2','a · vₐ','2 · (a + vₐ)'],['obvod obdélníku','2 · (a + b)','a · b','a + b'],['objem krychle','a³','6 · a²','3 · a'],['obsah kruhu','π · r²','2 · π · r','π · d'],['objem kvádru','a · b · c','2 · (ab + bc + ac)','a + b + c'],['obvod čtverce','4 · a','a²','2 · a']];
 function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function gamesMenu() {
-  main.innerHTML = '<h1>HRY a LOGICKÉ ÚLOHY</h1><div class="tiles"><a class="tile" href="mourek.html"><em aria-hidden="true">🐾</em><strong>Kam zmizel Mourek?</strong><p>Logická hra se čtyřmi dveřmi.</p></a></div>';
+  const games = [
+    ['mourek.html', '🐾', 'Kam zmizel Mourek?', 'Najdi kočku schovanou za čtyřmi dveřmi.'],
+    ['houpacka/', '⚖', 'Rovnováha na páce', 'Posaď zvířátka na houpačku tak, aby se obě strany vyvážily.'],
+    ['tangramy/', '◩', 'Tangramy', 'Slož obrázek ze sedmi dílků. Vyber si z 18 předloh ve třech obtížnostech.']
+  ];
+  main.innerHTML = '<h1>HRY a LOGICKÉ ÚLOHY</h1><div class="tiles home-tiles">' +
+    games.map(([url, icon, name, description]) =>
+      '<a class="tile" href="' + url + '"><em aria-hidden="true">' + icon +
+      '</em><strong>' + name + '</strong><p>' + description + '</p></a>'
+    ).join('') + '</div>';
 }
 function quizMenu(){main.innerHTML='<h1>Procvičování</h1><p>Vyber si téma. V každém kvízu tě čeká pět otázek.</p><div class="tiles">'+topics.map((t,i)=>'<button class="tile" data-topic="'+i+'"><em>'+['↔','ƒ','%'][i]+'</em><strong>'+t+'</strong></button>').join('')+'</div>';document.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>+b.dataset.topic===0?unitMenu():quiz(+b.dataset.topic))}
 const unitScales={
