@@ -46,3 +46,5 @@ header nav .games-tab.active { background: #654282; color: white; }
   }
   header nav .games-tab { border-color: #bda3d2; }
 }
+
+.week button.free-weekend:disabled{background:#f8dada;color:#852d32}
