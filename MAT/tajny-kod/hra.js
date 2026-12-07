@@ -90,15 +90,28 @@ board.addEventListener('pointerdown', event => {
  peg.setPointerCapture(event.pointerId);
 });
 function slotAt(event) {
- return document.elementFromPoint(event.clientX,event.clientY)?.closest('#guess .slot');
+ const slots = el('guess').children;
+ let nearest = null;
+ let distance = Infinity;
+ for (const slot of slots) {
+  const box = slot.getBoundingClientRect();
+  const dx = Math.abs(event.clientX - (box.left + box.width / 2));
+  if (event.clientY < box.top - 18 || event.clientY > box.bottom + 18) continue;
+  if (dx <= box.width / 2 + 12 && dx < distance) {
+   nearest = slot;
+   distance = dx;
+  }
+ }
+ return nearest;
 }
 board.addEventListener('pointermove', event => {
  if (drag?.id !== event.pointerId) return;
  if (!drag.ghost) {
-  if (Math.hypot(event.clientX-drag.x,event.clientY-drag.y) < 5) return;
+  if (Math.hypot(event.clientX-drag.x,event.clientY-drag.y) < 3) return;
   drag.ghost = piece(drag.color);
   drag.ghost.classList.add('drag-ghost');
   drag.ghost.setAttribute('aria-hidden','true');
+  drag.peg.classList.add('lifted');
   document.body.append(drag.ghost);
  }
  drag.ghost.style.left = event.clientX + 'px';
@@ -113,6 +126,7 @@ function endDrag(event) {
  drag = null;
  if (!current.ghost) return;
  suppressClick = true;
+ current.peg.classList.remove('lifted');
  current.ghost.remove();
  current.target?.classList.remove('drop-target');
  const target = event.type === 'pointerup' && slotAt(event);
