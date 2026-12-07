@@ -65,5 +65,28 @@ form.oninput=e=>{dirty=true;e.target.setCustomValidity('')};
 form.onsubmit=e=>{e.preventDefault();if(loadingPictures){statusLine.textContent='Počkej na načtení obrázku.';return}const rows=[];
  for(let i=0;i<3;i++){const row={};for(const key of Object.keys(allLabels)){const field=form.elements[key+i],value=field.value.trim();if(!value && key in sourceLabels){if(key==='testCode')row.testCode='';continue;}if(!value){field.setCustomValidity('Doplň prosím text.');field.reportValidity();return}row[key]=key==='steps'?value.split('\n').map(s=>s.trim()).filter(Boolean):value}pictures[i].save(row);rows.push(row)}
  drafts[current]=rows;let message='Den je uložený v tomto prohlížeči.';try{localStorage.setItem(storageKey,JSON.stringify(drafts))}catch{message='Prohlížeč koncept trvale neuložil. Před zavřením stránky stáhni soubor.'}load();statusLine.textContent=message};
-document.querySelector('#download').onclick=()=>{if(dirty){statusLine.textContent='Nejdřív ulož rozepsaný den do konceptů.';return}const merged=Object.fromEntries(Object.entries({...window.ULOHY,...drafts}).map(([date,rows])=>[date,rows.map(row=>({...row,testCode:row.testCode??''}))]));const blob=new Blob(['window.ULOHY = '+JSON.stringify(merged,null,2)+';\n'],{type:'text/javascript;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ulohy.js';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);statusLine.textContent='Soubor je připravený ke stažení.'};
+const download = document.querySelector('#download');
+download.onclick = async () => {
+ if (dirty || loadingPictures) {
+  statusLine.textContent = 'Nejdřív ulož rozepsaný den do konceptů.';
+  return;
+ }
+ download.disabled = true;
+ try {
+  const blob = await exportTasks(window.ULOHY, drafts);
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'aktualizace-uloh.zip';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  statusLine.textContent = 'Rozbal ZIP a jeho obsah nahraj do složky MAT na GitHubu.';
+ } catch {
+  statusLine.textContent = 'Export se nezdařil. Koncepty zůstávají v editoru.';
+ } finally {
+  download.disabled = false;
+ }
+};
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
