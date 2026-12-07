@@ -3,7 +3,7 @@ const byId = id => document.getElementById(id);
 const size = 15;
 const directions = [[0,1],[1,0],[1,1],[1,-1]];
 const cells = [];
-const colorName = ['', 'černý', 'bílý'];
+const markName = ['', 'křížek', 'kolečko'];
 let board, phase, actor, opener, color, owners, moves, last, winning, timer;
 function player(id) {
   return byId('mode').value === 'human' ? 'Hráč ' + (id + 1) : ['Ty','Počítač'][id];
@@ -121,14 +121,14 @@ function update() {
   clearTimeout(timer);
   let instruction;
   if (phase === 'end') instruction = winning.length ? 'Vítěz: ' + player(actor) + '!' : 'Remíza. Deska je plná.';
-  else if (phase === 'choose') instruction = player(actor) + ' · výběr barvy' + (canExtend() ? ' nebo přidání dvou kamenů' : '');
-  else instruction = player(actor) + ' · ' + (phase === 'play' ? 'na tahu' : 'zahájení') + ' · ' + colorName[color] + ' kámen';
+  else if (phase === 'choose') instruction = player(actor) + ' · výběr symbolu' + (canExtend() ? ' nebo přidání kolečka a křížku' : '');
+  else instruction = player(actor) + ' · ' + (phase === 'play' ? 'na tahu' : 'zahájení') + ' · ' + markName[color];
   byId('status').textContent = instruction;
-  byId('colors').textContent = owners.length ? 'Černé kameny: ' + player(owners[1]) + ' · Bílé kameny: ' + player(owners[2]) : '';
+  byId('colors').textContent = owners.length ? 'Křížky: ' + player(owners[1]) + ' · Kolečka: ' + player(owners[2]) : '';
   const choices = byId('choices');
   choices.replaceChildren();
   if (phase === 'choose' && !computerTurn()) {
-    for (const [key,label] of [[1,'Beru černé'],[2,'Beru bílé'],...(canExtend() ? [['extra','Přidat dva kameny']] : [])]) {
+    for (const [key,label] of [[1,'Hraji za křížky'],[2,'Hraji za kolečka'],...(canExtend() ? [['extra','Připsat kolečko a křížek']] : [])]) {
       const button = document.createElement('button');
       button.textContent = label;
       button.onclick = () => choose(key);
@@ -136,11 +136,11 @@ function update() {
     }
   }
   cells.forEach((cell,i) => {
-    cell.dataset.stone = board[i];
+    cell.dataset.mark = board[i];
     cell.classList.toggle('last', i === last);
     cell.classList.toggle('win', winning.includes(i));
     cell.disabled = !!board[i] || computerTurn() || phase === 'choose' || phase === 'end';
-    cell.setAttribute('aria-label', String.fromCharCode(65+i%size) + (1+Math.floor(i/size)) + ' · ' + (colorName[board[i]] || 'volné'));
+    cell.setAttribute('aria-label', String.fromCharCode(65+i%size) + (1+Math.floor(i/size)) + ' · ' + (markName[board[i]] || 'volné'));
   });
   if (computerTurn()) timer = setTimeout(computerMove,350);
 }
