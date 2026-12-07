@@ -50,11 +50,20 @@ function render() {
   slot.dataset.index = i;
   if (c !== null) slot.dataset.color = c;
   slot.setAttribute('aria-pressed',String(i===cursor)); slot.disabled = finished;
-  slot.onclick = () => {cursor=i;render();}; return slot;
+  slot.onclick = () => {
+   if (guess[i] !== null) {
+    edits.push({guess:guess.slice(), cursor});
+    guess[i] = null;
+   }
+   cursor = i;
+   render();
+  };
+  return slot;
  }));
  el('palette').replaceChildren(...colors.map((_,c) => {
   const b = piece(c,'button');
   b.dataset.color = c;
+  b.classList.toggle('in-use', !el('repeat').checked && guess.includes(c));
   b.disabled = finished;
   b.onclick = () => placeColor(c, cursor);
   return b;
@@ -89,17 +98,20 @@ board.addEventListener('pointerdown', event => {
          color:Number(peg.dataset.color), source:peg.dataset.index === undefined ? null : Number(peg.dataset.index)};
  peg.setPointerCapture(event.pointerId);
 });
-function slotAt(event) {
+function slotAt(event, previous) {
  const slots = el('guess').children;
  let nearest = null;
  let distance = Infinity;
  for (const slot of slots) {
   const box = slot.getBoundingClientRect();
-  const dx = Math.abs(event.clientX - (box.left + box.width / 2));
-  if (event.clientY < box.top - 18 || event.clientY > box.bottom + 18) continue;
-  if (dx <= box.width / 2 + 12 && dx < distance) {
+  const radius = box.width / 2 + 36;
+  const d = Math.hypot(event.clientX - (box.left + box.width / 2),
+                       event.clientY - (box.top + box.height / 2));
+  // A small margin keeps a captured peg steady near the boundary.
+  const bias = slot === previous ? 8 : 0;
+  if (d - bias <= radius && d - bias < distance) {
    nearest = slot;
-   distance = dx;
+   distance = d - bias;
   }
  }
  return nearest;
@@ -114,11 +126,16 @@ board.addEventListener('pointermove', event => {
   drag.peg.classList.add('lifted');
   document.body.append(drag.ghost);
  }
- drag.ghost.style.left = event.clientX + 'px';
- drag.ghost.style.top = event.clientY + 'px';
- drag.target?.classList.remove('drop-target');
- drag.target = slotAt(event);
- drag.target?.classList.add('drop-target');
+ const target = slotAt(event, drag.target);
+ if (target !== drag.target) {
+  drag.target?.classList.remove('drop-target');
+  drag.target = target;
+  target?.classList.add('drop-target');
+ }
+ const box = target?.getBoundingClientRect();
+ drag.ghost.style.left = (box ? box.left + box.width / 2 : event.clientX) + 'px';
+ drag.ghost.style.top = (box ? box.top + box.height / 2 : event.clientY) + 'px';
+ drag.ghost.style.width = (box ? box.width : drag.peg.offsetWidth) + 'px';
 });
 function endDrag(event) {
  if (drag?.id !== event.pointerId) return;
@@ -129,7 +146,7 @@ function endDrag(event) {
  current.peg.classList.remove('lifted');
  current.ghost.remove();
  current.target?.classList.remove('drop-target');
- const target = event.type === 'pointerup' && slotAt(event);
+ const target = event.type === 'pointerup' && (current.target || slotAt(event));
  if (target) placeColor(current.color, Number(target.dataset.index), current.source);
 }
 board.addEventListener('pointerup', endDrag);
