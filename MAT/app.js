@@ -67,7 +67,7 @@ const formulas=[['obsah trojúhelníku','a · vₐ / 2','a · vₐ','2 · (a + v
 function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function gamesMenu() {
   const games = [
-    ['tajny-kod/', '◆', 'Tajný kód', 'Odhal pět barev pomocí černých a bílých kolíčků.'],
+    ['tajny-kod/', '◆', 'LOGIK - tajný kód', 'Odhal pět barev pomocí černých a bílých kolíčků.'],
     ['mourek.html', '🐾', 'Kam zmizel Mourek?', 'Najdi kočku schovanou za čtyřmi dveřmi.'],
     ['houpacka/', '⚖', 'Rovnováha na páce', 'Posaď zvířátka na houpačku tak, aby se obě strany vyvážily.'],
     ['batonnets/', 'Ⅲ', 'Bâtonnets', 'Hraj proti počítači nebo ve dvojici. Kdo vezme poslední tyčinku, prohrává.'],
