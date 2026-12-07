@@ -72,7 +72,7 @@ window.ULOHY = {
         "2. Pomocí Pythagorovy věty vypočítej výšku příslušnou k základně.",
         "3. Z délky základny a vypočítané výšky urči obsah trojúhelníku."
       ],
-      "result": "240 cm²",
+      "result": "Obsah rovnoramenného trojúhelníku KLM je 120 cm2.",
       "testCode": "M9PAD26C0T01",
       "sourceUrl": "https://prijimacky.cermat.gov.cz/files/files/dokumenty/M9A_2026_TS.pdf",
       "image": "obrazky/7d6f99ac949b748cd96c5deaf28446c7a952a618a0b963db4dedadda944899f6.png",
@@ -86,7 +86,7 @@ window.ULOHY = {
         "2. Vypočítej celkový počet parkovacích míst v letošním roce pomocí procent.",
         "3. Odečtením obou hodnot zjisti, o kolik parkovacích míst bylo parkoviště rozšířeno."
       ],
-      "result": "75 míst",
+      "result": "Kapacita parkoviště se zvětšila o 75 míst.",
       "testCode": "M9PAD26C0T01",
       "sourceUrl": "https://prijimacky.cermat.gov.cz/files/files/dokumenty/M9A_2026_TS.pdf",
       "image": "obrazky/eea8fc9fd3fe42053fa964824c29404a77aeba008f018edc085f99befaabc4df.png",
@@ -100,7 +100,7 @@ window.ULOHY = {
         "2. Objem jednoho dílu většího sudu vypočítáme vydělením 360 litry čtyřmi.",
         "3. Dopočítáme objem menšího sudu."
       ],
-      "result": "270 litrů",
+      "result": "Objem menšího sudu je 270 litrů.",
       "testCode": "M9PAD26C0T01",
       "sourceUrl": "https://prijimacky.cermat.gov.cz/files/files/dokumenty/M9A_2026_TS.pdf",
       "image": "obrazky/31d7f31e8a6fca510c1bec9330890bc1c575cf0953f6b9c6e7aa5e29f55689d0.png",
@@ -116,39 +116,28 @@ window.ULOHY = {
         "2. Vypočítej, o kolik gramů cukru použil více.",
         "3. Vyjádři tento rozdíl v procentech vzhledem k množství cukru podle receptu (100 %)."
       ],
-      "result": "František měl dát do salátu 85 g cukru, ale dal tam o 200 % více než bylo uvedeno v receptu.",
-      "testCode": "M9PBD26C0T02",
-      "sourceUrl": "https://prijimacky.cermat.gov.cz/files/files/dokumenty/M9B_2026_TS.pdf",
-      "image": "obrazky/47c776a16fb910a3af056da327ac4dccd6a38be879f49928723e104a20f494e4.png",
-      "imageAlt": ""
+      "result": "25 Kč.",
+      "testCode": ""
     },
     {
-      "text": "Celková hmotnost dvou zavazadel je 42 kg. Menší zavazadlo je o 60 % lehčí než větší zavazadlo.\nO kolik kg se liší hmotnosti obou zavazadel?",
-      "method": "Procenta",
+      "text": "Na mapě v měřítku 1 : 50 000 měří trasa 5 cm. Kolik kilometrů ujdeme?",
+      "method": "Měřítko mapy",
       "steps": [
-        "1. Urči, kolik procent představují obě zavazadla dohromady. Urči, kolik procent představuje hmotnost menšího/většího zavazadla",
-        "2. Vypočítej hmotnost jednoho zavazadla.",
-        "3. Vypočítej rozdíl hmotností obou zavazadel."
+        "Jeden centimetr na mapě odpovídá 50 000 cm ve skutečnosti.",
+        "Převeď tuto vzdálenost na kilometry a vynásob délkou trasy na mapě."
       ],
-      "result": "Hmotnost většího a menšího zavazadla se liší o 18 kg.",
-      "testCode": "M9PBD26C0T02",
-      "sourceUrl": "https://prijimacky.cermat.gov.cz/files/files/dokumenty/M9B_2026_TS.pdf",
-      "image": "obrazky/b27af57e10f7220d91104739504c867b6df8a407e1aeacc36576e4eba0980e9b.png",
-      "imageAlt": ""
+      "result": "2,5 km.",
+      "testCode": ""
     },
     {
-      "text": "Pomocí hrnku naléváme do prázdného kanystru vodu ze studánky.\nPo nalití 28 hrnků plných vody bylo zaplněno sedm osmin objemu kanystru.\nKdyž jsme přilili ještě 1 hrnek plný vody, do úplného zaplnění kanystru chybělo 1 050 ml vody. \nJaký je objem hrnku?",
-      "method": "Zlomky - výpočet celku z jeho části",
+      "text": "Vlak vyjíždí v 8.45. Jízda trvá 60 minut. Kdy přijede?",
+      "method": "Úvaha",
       "steps": [
-        "Vyjádři zlomkem, jaká část objemu kanystru zbývá po nalití 28 hrnků vody.",
-        "Urči, kolik hrnků vody představuje tato jedna osmina objemu kanystru.",
-        "Zohledni přilití dalšího hrnku vody a vypočítej objem jednoho hrnku."
+        "Nejprve zjisti, za kolik minut bude 9.00.",
+        "O tyto minuty zkrať zbývající dobu jízdy a přičti ji k 9.00."
       ],
-      "result": "Objem jednoho hrníčku je 350 ml.",
-      "testCode": "M9PBD26C0T02",
-      "sourceUrl": "https://prijimacky.cermat.gov.cz/files/files/dokumenty/M9B_2026_TS.pdf",
-      "image": "obrazky/aded83806d143320d10cd79366dd9e3a165de125ef05025dc0c3b03c60b58e14.png",
-      "imageAlt": ""
+      "result": "V 9.45.",
+      "testCode": ""
     }
   ],
   "2026-12-09": [
