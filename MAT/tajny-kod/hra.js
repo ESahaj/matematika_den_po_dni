@@ -3,7 +3,8 @@ const colors = [
  ['Zelená','#73c798'], ['Fialová','#bc99e0'], ['Oranžová','#f1a25b'],
  ['Bílá','#fff8e6']
 ];
-const size = 5, limit = 10;
+const limit = 10;
+let size, palette;
 const el = id => document.getElementById(id);
 let secret, guess, history, cursor, finished, edits;
 
@@ -23,7 +24,9 @@ function feedback(code, tip) {
 }
 
 function reset() {
- const pool = colors.map((_, i) => i);
+ size = Number(el('variant').value);
+ palette = colors.slice(0, size === 3 ? 5 : 7);
+ const pool = palette.map((_, i) => i);
  secret = Array.from({length:size}, () => {
   const i = Math.floor(Math.random() * pool.length);
   return el('repeat').checked ? pool[i] : pool.splice(i,1)[0];
@@ -60,7 +63,7 @@ function render() {
   };
   return slot;
  }));
- el('palette').replaceChildren(...colors.map((_,c) => {
+ el('palette').replaceChildren(...palette.map((_,c) => {
   const b = piece(c,'button');
   b.dataset.color = c;
   b.classList.toggle('in-use', !el('repeat').checked && guess.includes(c));
@@ -176,6 +179,10 @@ el('submit').onclick = () => {
 function confirmRestart() {
  return finished || (!history.length && !edits.length) || confirm('Začít novou hru a zahodit rozehranou partii?');
 }
+el('variant').onchange = () => {
+ if (confirmRestart()) reset();
+ else el('variant').value = String(size);
+};
 el('restart').onclick=()=>{if(confirmRestart()) reset();};
 el('repeat').onchange=()=>{if(confirmRestart()) reset(); else el('repeat').checked=!el('repeat').checked;};
 reset();

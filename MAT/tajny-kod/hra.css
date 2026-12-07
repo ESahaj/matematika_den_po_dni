@@ -14,3 +14,5 @@
 
 #palette .in-use{opacity:.42}
 .board .slot.drop-target{outline-color:#ffcf59}
+
+.variant{display:flex;align-items:center;gap:12px;margin:0 0 16px}.variant select{font:inherit;color:inherit;padding:8px;border:1px solid #b1bdae;border-radius:8px;background:#fffdf6}
