@@ -65,6 +65,7 @@ function gamesMenu() {
     ['mourek.html', '🐾', 'Kam zmizel Mourek?', 'Najdi kočku schovanou za čtyřmi dveřmi.'],
     ['houpacka/', '⚖', 'Rovnováha na páce', 'Posaď zvířátka na houpačku tak, aby se obě strany vyvážily.'],
     ['batonnets/', 'Ⅲ', 'Bâtonnets', 'Hraj proti počítači nebo ve dvojici. Kdo vezme poslední tyčinku, prohrává.'],
+    ['piskvorky/', '⊞', 'Piškvorky', 'Spoj pět kamenů na desce 15 × 15. Zahraj si ve dvojici nebo proti počítači.'],
     ['tangramy/', '◩', 'Tangramy', 'Slož obrázek ze sedmi dílků. Vyber si z 18 předloh ve třech obtížnostech.']
   ];
   main.innerHTML = '<h1>HRY a LOGICKÉ ÚLOHY</h1><div class="tiles home-tiles">' +
