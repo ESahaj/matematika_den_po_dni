@@ -195,14 +195,14 @@ window.ULOHY = {
   ],
   "2026-12-10": [
     {
-      "text": "V parku se konaly běžecké závody dvoučlenných a čtyřčlenných štafet.\nZávodů se zúčastnilo celkem 60 soutěžících a ti vytvořili 21 štafet. Každý soutěžící běžel\npouze v jedné štafetě. Jaká část soutěžících běžela ve čtyřčlenných štafetách?",
+      "text": "V parku se konaly běžecké závody dvoučlenných a čtyřčlenných štafet.\nZávodů se zúčastnilo celkem 60 soutěžících a ti vytvořili 21 štafet. Každý soutěžící běžel pouze v jedné štafetě. Jaká část soutěžících běžela ve čtyřčlenných štafetách?",
       "method": "Soustava dvou rovnic o dvou neznámých",
       "steps": [
         "Sestav rovnice (1. rovnice - počet družstev, 2. rovnice počet lidí v družstvech)",
-        "Dopočítej, kolik čtyřčlenných družstev bylo.",
-        "Napiš do zlomku (část/celek) a zkrať."
+        "Dopočítej, kolik bylo čtyřčlenných družstev.",
+        "Zjisti, kolik lidí bylo celkově ve čtyřčlenných družstvech a napiš pomocí zlomku (část/celek) a zkrať."
       ],
-      "result": "V 9.55.",
+      "result": "Ve čtyřčlenných družstvech byly 3/5 všech závodníků.",
       "testCode": "M9PCD26C0T03",
       "sourceUrl": "https://prijimacky.cermat.gov.cz/files/files/M9C_2026_TS.pdf",
       "image": "obrazky/fc0d80c40e0a10aa0ed23e987ec5696f361aaf8de4aca2d97d4637e17424aa09.png",
@@ -226,11 +226,11 @@ window.ULOHY = {
       "text": "Slepením šedé krychle s povrchem 54 cm2 a bílého hranolu vznikne velký hranol ABCDEFGH (viz obrázek). Nejdelší hrana bílého hranolu je o polovinu delší než hrana šedé krychle.\nVypočtěte:\nA. v cm délku hrany šedé krychle,\nB. v cm3 objem velkého hranolu ABCDEFGH.",
       "method": "Povrch krychle a kvádru.",
       "steps": [
-        "Zjisti délku hrany šedé krychle. Vyděl její povrch šesti. Získáš obsah jedné čtvercové stěny. Jak dlouhá je strana tohoto čtverce?",
-        "Zjisti délku nejdelší hrany bílého hranolu. Je o polovinu delší než hrana šedé krychle. K délce hrany krychle tedy přičti její polovinu.",
-        "Vypočítej objem velkého hranolu. Sečti délky obou částí podél hrany AB. Objem získáš vynásobením délky AB, šířky BC a výšky AE."
+        "Zjisti délku hrany šedé krychle (vyděl její povrch šesti a tím získáš obsah jedné čtvercové stěny. Jak dlouhá je tedy strana čtverce?)",
+        "Zjisti délku nejdelší hrany bílého hranolu (je o polovinu delší než hrana šedé krychle).",
+        "Vypočítej objem velkého hranolu (sečti délky obou částí podél hrany AB. Objem získáš vynásobením délky AB, šířky BC a výšky AE)"
       ],
-      "result": "Délka hrany krychle je 3 cm a objem celého hranolu je 67,5 cm2.",
+      "result": "Délka hrany krychle je 3 cm a objem celého hranolu je 67,5 cm3.",
       "testCode": "M9PCD26C0T03",
       "sourceUrl": "https://prijimacky.cermat.gov.cz/files/files/M9C_2026_TS.pdf",
       "image": "obrazky/50c12b3fd91859eba3ba0e21f14332d96e6e2bc3ef9b69d3e581839c873139b0.png",
