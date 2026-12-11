@@ -239,34 +239,46 @@ window.ULOHY = {
   ],
   "2026-12-11": [
     {
-      "text": "Nádrž má objem 96 litrů a je ze tří čtvrtin plná. Kolik litrů ještě pojme?",
-      "method": "Zlomky",
+      "text": "Adam běžel 10kilometrový okruh stálým tempem a uběhl jej za 50 minut.\nBára běžela pouze 9kilometrový okruh rovněž stálým tempem (jiným než Adam).\nAdam i Bára vyběhli ve stejném okamžiku a po 30 minutách běhu jim oběma zbývala do cíle stejná vzdálenost.\nVypočtěte,\nA. kolik km uběhla Bára za 30 minut.\nB. Kolik minut uběhla svůj okruh Bára.",
+      "method": "Úvaha, trojčlenka (přímá úměrnost)",
       "steps": [
-        "Urči, jaká část nádrže je prázdná.",
-        "Vypočítej jednu čtvrtinu celkového objemu."
+        "Zjisti, kolik km (případně metrů) uběhl Adam za 1 minutu a vypočítej, kolik tedy uběhl za prvních 30 minut.",
+        "Kolik km Adamovi zbývalo do cíle, tolik zbývalo i Báře. Vypočítej, kolik km Bára uběhla za prvních 30 minut.",
+        "Pomocí trojčlenky dopočítej, kolik minut trval Báře celý 9kilometrový okruh."
       ],
-      "result": "24 litrů.",
-      "testCode": ""
+      "result": "Bára za 30 minut uběhla 5 km a celý okruh jí trvá 54 minut.",
+      "image": "obrazky/bezci-20261211.webp",
+      "imageAlt": "Adam a Bára po 30 minutách na svých okruzích.",
+      "testCode": "M9PAD26C0T01",
+      "sourceUrl": "https://prijimacky.cermat.gov.cz/files/files/dokumenty/M9A_2026_TS.pdf"
     },
     {
-      "text": "V krabici je 40 korálků. Modré a bílé jsou v poměru 2 : 3. Kolik je bílých?",
-      "method": "Poměr",
+      "text": "Cyklostezka začíná u nádraží a končí u chaty. Petr vyjel od nádraží po této cyklostezce, ujel dvě třetiny její délky a zastavil u stánku s občerstvením. Tam zjistil, že ztratil telefon. Našel ho, až když se vrátil o čtvrtinu vzdálenosti, kterou předtím ujel od nádraží ke stánku. Pak pokračoval po cyklostezce až k chatě (délku celé cyklostezky označíme x).\nA. Vyjádřete výrazem s proměnnou x délku cyklostezky mezi stánkem a chatou.\nB. Vyjádřete výrazem s proměnnou x délku cyklostezky mezi stánkem a místem, kde Petr našel svůj telefon.\nC. Ve chvíli, kdy našel svůj telefon, zbývalo Petrovi k chatě ještě 24 km.\nVypočtěte, kolik km Petr celkem najezdil, než se dostal od nádraží k chatě.",
+      "method": "Zlomky (výpočet části z celku a vyjádření části celku pomocí proměnné)",
       "steps": [
-        "Sečti počet dílů obou barev.",
-        "Vyděl 40 počtem dílů a vezmi tři díly."
+        "Od stánku k chatě. Petr ujel ke stánku dvě třetiny cyklostezky. Jaká část mu ještě zbývala do cíle?",
+        "Od stánku zpět k telefonu. Petr se vrátil o čtvrtinu toho, co už ujel. Kolik je čtvrtina ze dvou třetin?",
+        "Celá jízda. Z předchozích odpovědí víš, že od telefonu k chatě zbývala polovina cyklostezky (24 km). Kolik měří celá cyklostezka? Pak sečti tři úseky, které Petr ujel: od nádraží ke stánku, zpět k telefonu a od telefonu k chatě."
       ],
-      "result": "24 bílých korálků.",
-      "testCode": ""
+      "result": "Délka cyklostezky mezi stánkem a chatou je x/3, vzdálenost mezi stánkem a místem, kde našel telefon, je x/6 a celkově Petr najezdil 64 km.",
+      "image": "obrazky/cyklostezka-20261211.webp",
+      "imageAlt": "Telefon leží mezi nádražím a stánkem. Petr jede k chatě.",
+      "testCode": "M9PAD26C0T01",
+      "sourceUrl": "https://prijimacky.cermat.gov.cz/files/files/dokumenty/M9A_2026_TS.pdf"
     },
     {
-      "text": "Po slevě 20 % stojí batoh 640 Kč. Jaká byla původní cena?",
-      "method": "Trojčlenka",
+      "text": "Po spuštění automatu začali dva roboti Jas a Dok plnit prázdnou nádobu míčky a třetí robot Pat začal míčky odebírat.\nJas dal do nádoby v každé sekundě 1 míček,\nDok dal do nádoby v každé druhé sekundě 2 míčky najednou a Pat v každé páté sekundě z nádoby 5 míčků najednou odebral.\nUrčete počet míčků v nádobě na konci 14. sekundy po spuštění automatu.",
+      "method": "Úvaha.",
       "steps": [
-        "Zjisti, kolika procentům odpovídá zlevněná cena.",
-        "Vyděl 640 číslem 80 a výsledek vynásob stem."
+        "Nakresli tabulku se třemi sloupci Jas, Dok a Pat. Pod záhlavím nech 14 řádků – jeden pro každou sekundu.",
+        "Do každého políčka zapiš, kolik míčků daný robot v té sekundě přidal (+) nebo odebral (−). Pokud nic neudělal, napiš 0.",
+        "Sečti čísla v každém sloupci a potom sečti všechny tři součty. Kolik míčků bylo v nádobě na konci 14. sekundy?"
       ],
-      "result": "800 Kč.",
-      "testCode": ""
+      "result": "Na konci 14. sekundy bude v nádobě 18 míčků.",
+      "image": "obrazky/roboti-20261211.webp",
+      "imageAlt": "Jas přidává jeden míček, Dok dva a Pat odebírá pět.",
+      "testCode": "M9PAD26C0T01",
+      "sourceUrl": "https://prijimacky.cermat.gov.cz/files/files/dokumenty/M9A_2026_TS.pdf"
     }
   ],
   "2026-12-15": [
