@@ -74,6 +74,31 @@ form.oninput=e=>{dirty=true;e.target.setCustomValidity('')};
 form.onsubmit=e=>{e.preventDefault();if(loadingPictures){statusLine.textContent='Počkej na načtení obrázku.';return}const rows=[];
  for(let i=0;i<3;i++){const row={};for(const key of Object.keys(allLabels)){const field=form.elements[key+i],value=field.value.trim();if(!value && key in sourceLabels){if(key==='testCode')row.testCode='';continue;}if(!value){field.setCustomValidity('Doplň prosím text.');field.reportValidity();return}row[key]=key==='steps'?value.split('\n').map(s=>s.trim()).filter(Boolean):value}const questions=Array.from({length:3},(_,j)=>form.elements['question'+i+'_'+j].value.trim()).filter(Boolean);if(questions.length)row.questions=questions;pictures[i].save(row);rows.push(row)}
  drafts[current]=rows;let message='Den je uložený v tomto prohlížeči.';try{localStorage.setItem(storageKey,JSON.stringify(drafts))}catch{message='Prohlížeč koncept trvale neuložil. Před zavřením stránky stáhni soubor.'}load();statusLine.textContent=message};
+const transfer=document.createElement('section');
+transfer.className='panel';
+transfer.innerHTML='<h2>Přesun nebo kopírování úloh</h2><p>Nejdřív ulož aktuální den do konceptů. Vyber cílové datum. Kopírování ponechá původní den beze změny.</p><label>Cílové datum<input type="date" id="transfer-day"></label><label>Rozsah<select id="transfer-scope"><option value="all">Všechny tři úlohy</option><option value="0">Úloha 1</option><option value="1">Úloha 2</option><option value="2">Úloha 3</option></select></label><div class="actions"><button type="button" id="copy-day">Kopírovat</button><button type="button" id="move-day">Přesunout</button></div><p role="status" id="transfer-status"></p>';
+form.before(transfer);
+function transferDay(move){
+ const note=transfer.querySelector('#transfer-status'),target=transfer.querySelector('#transfer-day').value,scope=transfer.querySelector('#transfer-scope').value;
+ if(dirty||loadingPictures){note.textContent='Nejdřív ulož aktuální den do konceptů.';return}
+ if(!target||target===current){note.textContent='Vyber jiné cílové datum.';return}
+ let source=drafts[current]||window.ULOHY[current]||[],dest=drafts[target]||window.ULOHY[target]||[];
+ const indices=scope==='all'?[0,1,2]:[Number(scope)];
+ if(!indices.every(i=>source[i]?.text)){note.textContent='Vybrané úlohy nejsou uložené.';return}
+ if(indices.some(i=>dest[i]?.text)&&!confirm('Cílové datum již obsahuje úlohy na vybraných pozicích. Opravdu je nahradit?'))return;
+ const next={...drafts};const copied=JSON.parse(JSON.stringify(dest));
+ for(const i of indices)copied[i]=JSON.parse(JSON.stringify(source[i]));
+ if(copied.some(x=>!x)||Array.from({length:copied.length},(_,i)=>copied[i]).some(x=>!x)){note.textContent='Nejdříve vyplň předcházející úlohy v cílovém dni nebo zkopíruj všechny tři.';return}
+ next[target]=copied;
+ if(move){
+  if(scope==='all')next[current]=[];
+  else {const remaining=source.filter((_,i)=>!indices.includes(i));next[current]=remaining;}
+ }
+ try{localStorage.setItem(storageKey,JSON.stringify(next))}catch{note.textContent='Přenos se nepodařilo uložit. Původní úlohy zůstaly zachované.';return}
+ drafts=next;day.value=target;load();note.textContent=(move?'Přesunuto':'Zkopírováno')+' na '+nice(target)+'.';
+}
+transfer.querySelector('#copy-day').onclick=()=>transferDay(false);
+transfer.querySelector('#move-day').onclick=()=>transferDay(true);
 const download = document.querySelector('#download');
 download.onclick = async () => {
  if (dirty || loadingPictures) {
