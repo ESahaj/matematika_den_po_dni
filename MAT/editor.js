@@ -1,7 +1,7 @@
 const day=document.querySelector('#day'),form=document.querySelector('#form'),statusLine=document.querySelector('#status'),storageKey='matematika-koncepty-v1';
 let drafts={},dirty=false,current='';
 try{drafts=JSON.parse(localStorage.getItem(storageKey)||'{}')||{}}catch{statusLine.textContent='Koncepty v tomto prohlížeči nelze načíst.'}
-const labels={text:'Zadání',method:'Metoda řešení',steps:'Kroky nápovědy (každý na vlastní řádek)',result:'Výsledek'};
+const labels={text:'Společné zadání',method:'Metoda řešení',steps:'Kroky nápovědy (každý na vlastní řádek)',result:'Výsledek'};
 const sourceLabels={source:'Zdroj úlohy (nepovinný)',testCode:'Citace (číslo testu)',sourceUrl:'Odkaz na původní zadání (nepovinný)'};
 const allLabels={...labels,...sourceLabels};
 const pictures=[];
@@ -49,13 +49,22 @@ for(let i=0;i<3;i++){
  for(const [key,name] of Object.entries(allLabels)){
   const label=document.createElement('label'),input=document.createElement(['text','steps'].includes(key)?'textarea':'input');
   label.textContent=name;input.required=key in labels;if(key==="sourceUrl"){input.type="url";input.pattern="https?://.+"}input.name=key+i;label.append(input);section.append(label);
-  if(key==='text')pictures.push(addPicture(section));
+  if(key==='text'){
+   for(let j=0;j<3;j++){
+    const qLabel=document.createElement('label'),qInput=document.createElement('textarea');
+    qLabel.textContent='Otázka '+(j+1)+' (nepovinná)';
+    qInput.name='question'+i+'_'+j;qInput.rows=2;qInput.style.fontWeight='700';
+    qLabel.append(qInput);section.append(qLabel);
+   }
+   pictures.push(addPicture(section));
+  }
  }
  document.querySelector('#fields').append(section);
 }
 const nice=k=>new Date(k+'T12:00:00').toLocaleDateString('cs-CZ');
 function load(){current=day.value;const list=drafts[current]||window.ULOHY[current]||[];
  for(let i=0;i<3;i++)for(const key of Object.keys(allLabels)){const v=list[i]?.[key];form.elements[key+i].value=Array.isArray(v)?v.join('\n'):v||''}
+ for(let i=0;i<3;i++)for(let j=0;j<3;j++)form.elements['question'+i+'_'+j].value=list[i]?.questions?.[j]||'';
  pictures.forEach((picture,i)=>picture.load(list[i]));
  dirty=false;document.querySelector('#state').textContent=drafts[current]?'Místní koncept':list.length?'Den ze souboru ulohy.js':'Nový den';
  document.querySelector('#summary').textContent='Export zahrne všechny dny ze souboru i uložené místní koncepty. '+(Object.keys(drafts).length?'Koncepty: '+Object.keys(drafts).sort().map(nice).join(', ')+'.':'Zatím nemáš uložený žádný koncept.')}
@@ -63,7 +72,7 @@ day.value=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Prague',year:'numeri
 day.onchange=()=>{if(!day.value||(dirty&&!confirm('Přejít na jiný den a zahodit neuložené změny?'))){day.value=current;return}statusLine.textContent='';load()};
 form.oninput=e=>{dirty=true;e.target.setCustomValidity('')};
 form.onsubmit=e=>{e.preventDefault();if(loadingPictures){statusLine.textContent='Počkej na načtení obrázku.';return}const rows=[];
- for(let i=0;i<3;i++){const row={};for(const key of Object.keys(allLabels)){const field=form.elements[key+i],value=field.value.trim();if(!value && key in sourceLabels){if(key==='testCode')row.testCode='';continue;}if(!value){field.setCustomValidity('Doplň prosím text.');field.reportValidity();return}row[key]=key==='steps'?value.split('\n').map(s=>s.trim()).filter(Boolean):value}pictures[i].save(row);rows.push(row)}
+ for(let i=0;i<3;i++){const row={};for(const key of Object.keys(allLabels)){const field=form.elements[key+i],value=field.value.trim();if(!value && key in sourceLabels){if(key==='testCode')row.testCode='';continue;}if(!value){field.setCustomValidity('Doplň prosím text.');field.reportValidity();return}row[key]=key==='steps'?value.split('\n').map(s=>s.trim()).filter(Boolean):value}const questions=Array.from({length:3},(_,j)=>form.elements['question'+i+'_'+j].value.trim()).filter(Boolean);if(questions.length)row.questions=questions;pictures[i].save(row);rows.push(row)}
  drafts[current]=rows;let message='Den je uložený v tomto prohlížeči.';try{localStorage.setItem(storageKey,JSON.stringify(drafts))}catch{message='Prohlížeč koncept trvale neuložil. Před zavřením stránky stáhni soubor.'}load();statusLine.textContent=message};
 const download = document.querySelector('#download');
 download.onclick = async () => {
