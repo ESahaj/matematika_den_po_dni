@@ -31,12 +31,22 @@ function addPicture(section){
   try{
    if(!['image/png','image/jpeg','image/webp'].includes(file.type))throw Error();
    const img=new Image();img.src=url;await img.decode();
-   const scale=Math.min(1,1800/Math.max(img.naturalWidth,img.naturalHeight));
+   const scale=Math.min(1,1280/Math.max(img.naturalWidth,img.naturalHeight));
    const canvas=document.createElement('canvas');
    canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
    canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
-   const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,canvas.width,canvas.height);
-   const imageData=canvas.toDataURL('image/webp',0.92);
+   const ctx=canvas.getContext('2d');ctx.imageSmoothingQuality='high';ctx.drawImage(img,0,0,canvas.width,canvas.height);
+   let imageData=canvas.toDataURL('image/webp',0.83);
+   // Některé prohlížeče při nepodporovaném WebP vrátí PNG.
+   if(imageData.startsWith('data:image/png') && imageData.length>200000){
+    const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+    let opaque=true;
+    for(let i=3;i<pixels.length;i+=4)if(pixels[i]!==255){opaque=false;break}
+    if(opaque){
+     const jpeg=canvas.toDataURL('image/jpeg',0.86);
+     if(jpeg.length<imageData.length)imageData=jpeg;
+    }
+   }
    if(!imageData.startsWith('data:image/'))throw Error();
    display(imageData,'');dirty=true;
   }catch{picker.value='';notice.textContent='Obrázek se nepodařilo načíst. Vyber soubor PNG, JPG nebo WebP.'}
