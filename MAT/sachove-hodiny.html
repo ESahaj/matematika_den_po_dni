@@ -87,7 +87,8 @@ function clock(ms){
 }
 function paintTime(i){
  const t=sides[i].children[1],ms=left[i],fine=ms<=60000;
- const v=fine?String(Math.floor(ms/1000)).padStart(2,'0')+','+String(ms%1000).padStart(3,'0'):clock(ms);
+ const tenths=Math.ceil(ms/100);
+ const v=fine?String(Math.floor(tenths/10)).padStart(2,'0')+','+(tenths%10):clock(ms);
  if(t.textContent!==v){t.className=fine?'fine':'';t.textContent=v}
 }
 let frame;
