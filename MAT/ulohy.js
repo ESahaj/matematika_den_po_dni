@@ -321,7 +321,7 @@ window.ULOHY = {
       "imageAlt": ""
     },
     {
-      "text": "Pomocí hrnku naléváme do prázdného kanystru vodu ze studánky.\nPo nalití 28 hrnků plných vody bylo zaplněno sedm osmin objemu kanystru.\nKdyž jsme přilili ještě 1 hrnek plný vody, do úplného zaplnění kanystru chybělo 1 050 ml vody. \nJaký je objem hrnku?",
+      "text": "Soutěže se účastnilo 20 tříčlenných družstev.\nV každém z nich byl alespoň jeden muž a alespoň jedna žena.\nDružstev s jedním mužem bylo čtyřikrát více než družstev s jednou ženou.",
       "method": "Poměr, úvaha, procenta.",
       "steps": [
         "Existují pouze dva typy družstev: jeden muž a dvě ženy nebo dva muži a jedna žena. Počty těchto družstev jsou v poměru 4 : 1. Vypočítej počet družstev každého typu.",
@@ -332,7 +332,10 @@ window.ULOHY = {
       "testCode": "M9PAD25C0T01",
       "sourceUrl": "https://prijimacky.cermat.gov.cz/files/files/M9A_2025_TS.pdf",
       "image": "obrazky/60d603613feb78e27893d1fb5ff72815ebc3b2a68f09f5ffce91f3e1cb550cd1.webp",
-      "imageAlt": ""
+      "imageAlt": "",
+      "questions": [
+        "Kolik procent soutěžících tvořily ženy?"
+      ]
     }
   ],
   "2026-12-12": [],
