@@ -39,11 +39,11 @@ strong{font-size:min(12vw,24dvh)}
 #quick button[aria-pressed=true]{background:#bbecff;color:#102334}
 #config{padding:18px;max-height:94dvh}
 #config p{font-size:14px;margin:10px 0}
-strong.fine{font-size:min(25vw,17dvh);white-space:nowrap}
+strong.fine{font-size:min(23vw,17dvh);white-space:nowrap}
 .side.winner{box-shadow:inset 0 0 0 4px #ffe593}
 .side.winner span{background:#ffeaac;color:#362606;font-weight:800;font-size:clamp(18px,5vw,28px)}
 @media(orientation:landscape) and (max-height:600px){
- strong.fine{font-size:min(10vw,21dvh)}
+ strong.fine{font-size:min(9.5vw,21dvh)}
  .side.winner span{font-size:min(4vw,7dvh)}
 }
 </style>
@@ -88,7 +88,7 @@ function clock(ms){
 function paintTime(i){
  const t=sides[i].children[1],ms=left[i],fine=ms<=60000;
  const tenths=Math.ceil(ms/100);
- const v=fine?String(Math.floor(tenths/10)).padStart(2,'0')+','+(tenths%10):clock(ms);
+ const v=fine?clock(Math.floor(tenths/10)*1000)+','+(tenths%10):clock(ms);
  if(t.textContent!==v){t.className=fine?'fine':'';t.textContent=v}
 }
 let frame;
