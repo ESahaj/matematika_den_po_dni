@@ -39,6 +39,13 @@ strong{font-size:min(12vw,24dvh)}
 #quick button[aria-pressed=true]{background:#bbecff;color:#102334}
 #config{padding:18px;max-height:94dvh}
 #config p{font-size:14px;margin:10px 0}
+strong.fine{font-size:min(25vw,17dvh);white-space:nowrap}
+.side.winner{box-shadow:inset 0 0 0 4px #ffe593}
+.side.winner span{background:#ffeaac;color:#362606;font-weight:800;font-size:clamp(18px,5vw,28px)}
+@media(orientation:landscape) and (max-height:600px){
+ strong.fine{font-size:min(10vw,21dvh)}
+ .side.winner span{font-size:min(4vw,7dvh)}
+}
 </style>
 <main>
 <button class="side"><small></small><strong></strong><span></span></button>
@@ -78,14 +85,26 @@ function clock(ms){
  let n=Math.ceil(ms/1000);
  return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')
 }
+function paintTime(i){
+ const t=sides[i].children[1],ms=left[i],fine=ms<=60000;
+ const v=fine?String(Math.floor(ms/1000)).padStart(2,'0')+','+String(ms%1000).padStart(3,'0'):clock(ms);
+ if(t.textContent!==v){t.className=fine?'fine':'';t.textContent=v}
+}
+let frame;
+function refresh(){
+ tick();
+ if(state==='running')frame=requestAnimationFrame(refresh)
+}
 function draw(){
+ cancelAnimationFrame(frame);
+ if(state==='running')frame=requestAnimationFrame(refresh);
  sides.forEach((b,i)=>{
  let on=turn===i,ready=state==='ready',done=state==='done';
  b.style.setProperty('--bg',prefs.colors[i]);
- b.className='side '+(ready?'':on&&state==='running'?'active':!on&&!done?'wait':'');
+ b.className='side '+(done?(on?'wait':'winner'):ready?'':on&&state==='running'?'active':!on&&!done?'wait':'');
  b.children[0].textContent='Hráč '+(i+1)+'  ·  Tahy '+moves[i];
- b.children[1].textContent=clock(left[i]);
- b.children[2].textContent=ready?'Klepni a spusť soupeřův čas':done?(on?'Čas vypršel':'Konec partie'):state==='paused'?'Pozastaveno':on?'Na tahu • klepni po tahu':'Čekám na tah';
+ paintTime(i);
+ b.children[2].textContent=ready?'Klepni a spusť soupeřův čas':done?(on?'Čas vypršel':'♛ Výhra na čas'):state==='paused'?'Pozastaveno':on?'Na tahu • klepni po tahu':'Čekám na tah';
  });
  pause.disabled=state==='done';
  let run=state==='running',paused=state==='paused',title=run?'Pauza':paused?'Pokračovat':state==='done'?'Konec':(prefs.seconds%60?clock(prefs.seconds*1000):prefs.seconds/60+' min')+' + '+prefs.bonus;
@@ -97,7 +116,7 @@ function fresh(){state='ready';turn=-1;left=Array(2).fill(prefs.seconds*1000);mo
 function tick(now=Date.now()){
  if(state!=='running')return;
  left[turn]=Math.max(0,end-now);
- let t=sides[turn].children[1],v=clock(left[turn]);if(t.textContent!==v)t.textContent=v;
+ paintTime(turn);
  if(!left[turn]){state='done';draw();navigator.vibrate?.([180,80,180])}
 }
 function start(i,now){turn=i;end=now+left[i];state='running';draw()}
@@ -138,5 +157,5 @@ $('form').onsubmit=e=>{
 $('#reset').onclick=()=>{stop();if(state==='done')fresh();else if(state!=='ready')restart.showModal()};
 $('#no').onclick=()=>restart.close();$('#yes').onclick=()=>{restart.close();fresh()};
 document.addEventListener('visibilitychange',()=>{tick();awake()});
-fresh();setInterval(tick,50)
+fresh()
 </script></html>
