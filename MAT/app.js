@@ -76,6 +76,7 @@ function gamesMenu() {
     ['mourek.html', '🐾', 'Kam zmizel Mourek?', 'Najdi kočku schovanou za čtyřmi dveřmi.'],
     ['houpacka/', '⚖', 'Rovnováha na páce', 'Posaď zvířátka na houpačku tak, aby se obě strany vyvážily.'],
     ['batonnets/', 'Ⅲ', 'Bâtonnets', 'Hraj proti počítači nebo ve dvojici. Kdo vezme poslední tyčinku, prohrává.'],
+    ['sachove-hodiny.html', '♞', 'Šachové hodiny', 'Polož telefon mezi hráče, nastav čas a po tahu klepni na svou polovinu displeje.'],
     ['piskvorky/', '⊞', 'Piškvorky', 'Vytvoř řadu pěti křížků nebo koleček v síti 15 × 15. Zahraj si ve dvojici nebo proti počítači.'],
     ['zahada-se-zlatem/', '🪙', 'Záhada se zlatem', 'Odhal měšec s falešnými mincemi pomocí jediného vážení.'],
     ['tangramy/', '◩', 'Tangramy', 'Slož obrázek ze sedmi dílků. Vyber si z 18 předloh ve třech obtížnostech.']

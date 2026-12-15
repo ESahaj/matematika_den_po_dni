@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Šachové hodiny</title>
+<style>
+*{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#10131c;color:white;font:16px system-ui;overscroll-behavior:none}
+main{height:100vh;height:100dvh;display:grid;grid-template-rows:1fr auto 1fr;gap:6px;padding:max(7px,env(safe-area-inset-top)) max(7px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left));user-select:none;-webkit-user-select:none}
+button,input,select{color:inherit;font:inherit;border:0;border-radius:12px;background:#303643;padding:12px;cursor:pointer}
+.side{background:var(--bg);border-radius:24px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:min(3vh,5vw);padding:0;position:relative;overflow:hidden}
+.side:first-child{transform:rotate(180deg)}
+.side.wait{background:color-mix(in srgb,var(--bg) 35%,#10131c)}
+.active{box-shadow:inset 0 0 0 4px white}
+strong{font:750 min(29vw,18dvh)/1 system-ui;font-variant-numeric:tabular-nums;letter-spacing:-.06em;padding-right:.06em}
+small{font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.side span{font-size:clamp(13px,3.8vw,18px);font-weight:600;background:#0003;border-radius:32px;padding:7px 17px}
+nav{display:flex;align-items:center;justify-content:center;gap:8px;padding:2px}
+nav button{display:flex;align-items:center;justify-content:center;min-height:46px;font-weight:650}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#pause{background:white;color:#131623;min-width:125px;gap:8px}
+button:disabled{opacity:.5;cursor:default}
+dialog{background:#1b202c;color:white;border:1px solid #444b59;border-radius:22px;width:min(92vw,400px);padding:22px}
+dialog::backdrop{background:#080b14bb}
+h2{margin:0 0 16px}
+label{display:grid;gap:6px;margin-bottom:15px}
+.row{display:flex;gap:8px}
+.row>*{flex:1;min-width:0}
+input,select{width:100%}
+.ok{background:#fff;color:#161928;font-weight:700}
+@media(orientation:landscape) and (max-height:600px){
+main{grid-template-columns:1fr auto 1fr;grid-template-rows:1fr}
+nav{flex-direction:column}
+strong{font-size:min(12vw,24dvh)}
+#pause{min-width:0;font-size:0;gap:0}
+.side span{font-size:14px}
+}
+#quick{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:16px}
+#quick button{padding:11px 1px;font-weight:650}
+#quick button[aria-pressed=true]{background:#bbecff;color:#102334}
+#config{padding:18px;max-height:94dvh}
+#config p{font-size:14px;margin:10px 0}
+</style>
+<main>
+<button class="side"><small></small><strong></strong><span></span></button>
+<nav>
+<button id="reset" aria-label="Nová partie"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg></button>
+<button id="pause"></button>
+<button id="settings" aria-label="Nastavení"><svg viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg></button>
+</nav>
+<button class="side"><small></small><strong></strong><span></span></button>
+</main>
+<dialog id="config"><form>
+<h2>Nastavení hodin</h2>
+<p>Čas pro každého hráče</p><div id="quick"></div>
+<div class="row"><label>Minuty<input id="min" required type="number" inputmode="numeric" min="0" max="180"></label><label>Sekundy<input id="sec" type="number" inputmode="numeric" required min="0" max="59"></label></div>
+<label>Bonus za tah (s)<input id="inc" type="number" inputmode="numeric" required min="0" max="120"></label>
+<div class="row"><label>Hráč 1<select></select></label><label>Hráč 2<select></select></label></div>
+<p id="info"></p>
+<div class="row"><button type="button" id="cancel">Zrušit</button><button class="ok">Uložit</button></div>
+</form></dialog>
+<dialog id="restart"><h2>Nová partie?</h2><p>Oba časy i počty tahů se vrátí na začátek.</p><div class="row"><button id="no">Zrušit</button><button class="ok" id="yes">Začít znovu</button></div></dialog>
+<script>
+const $=s=>document.querySelector(s), sides=[...document.querySelectorAll('.side')],pause=$('#pause'),config=$('#config'),restart=$('#restart'),colors=[...document.querySelectorAll('select')];
+const palette={'Červená':'#d52942','Modrá':'#165bd7','Zelená':'#008057','Fialová':'#7842cf','Oranžová':'#be5000','Tyrkysová':'#007b89','Růžová':'#c52379','Šedá':'#515d74'};
+colors.forEach(s=>Object.entries(palette).forEach(([n,v])=>s.add(new Option(n,v))));
+let prefs={seconds:300,bonus:0,colors:Object.values(palette).slice(0,2)};
+try{Object.assign(prefs,JSON.parse(localStorage.getItem('chessCz1')))}catch{}
+let state,turn,left,moves,end,lock;
+async function awake(){
+ if(state!=='running'){lock?.release();lock=null;return}
+ try{if(!lock&&document.visibilityState==='visible'){
+ let l=await navigator.wakeLock.request('screen');
+ if(state!=='running'||lock)return l.release();
+ lock=l;l.onrelease=()=>{if(lock===l)lock=null}
+ }}catch{}
+}
+function clock(ms){
+ let n=Math.ceil(ms/1000);
+ return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')
+}
+function draw(){
+ sides.forEach((b,i)=>{
+ let on=turn===i,ready=state==='ready',done=state==='done';
+ b.style.setProperty('--bg',prefs.colors[i]);
+ b.className='side '+(ready?'':on&&state==='running'?'active':!on&&!done?'wait':'');
+ b.children[0].textContent='Hráč '+(i+1)+'  ·  Tahy '+moves[i];
+ b.children[1].textContent=clock(left[i]);
+ b.children[2].textContent=ready?'Klepni a spusť soupeřův čas':done?(on?'Čas vypršel':'Konec partie'):state==='paused'?'Pozastaveno':on?'Na tahu • klepni po tahu':'Čekám na tah';
+ });
+ pause.disabled=state==='done';
+ let run=state==='running',paused=state==='paused',title=run?'Pauza':paused?'Pokračovat':state==='done'?'Konec':(prefs.seconds%60?clock(prefs.seconds*1000):prefs.seconds/60+' min')+' + '+prefs.bonus;
+ pause.ariaLabel=title;
+ pause.innerHTML='<svg viewBox="0 0 24 24">'+(run?'<path d="M8 5v14M16 5v14" stroke-width="4"/>':paused?'<path d="M6 4v16l14-8Z" fill="currentColor"/>':'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>')+'</svg>'+title;
+ awake()
+}
+function fresh(){state='ready';turn=-1;left=Array(2).fill(prefs.seconds*1000);moves=[0,0];draw()}
+function tick(now=Date.now()){
+ if(state!=='running')return;
+ left[turn]=Math.max(0,end-now);
+ let t=sides[turn].children[1],v=clock(left[turn]);if(t.textContent!==v)t.textContent=v;
+ if(!left[turn]){state='done';draw();navigator.vibrate?.([180,80,180])}
+}
+function start(i,now){turn=i;end=now+left[i];state='running';draw()}
+sides.forEach((b,i)=>b.onclick=()=>{
+ let now=Date.now();tick(now);
+ if(state==='ready')start(1-i,now);
+ else if(state==='running'&&turn===i){left[i]+=prefs.bonus*1000;moves[i]++;start(1-i,now)}
+});
+function stop(){tick();if(state==='running'){state='paused';draw()}}
+pause.onclick=()=>{if(state==='running')stop();else if(state==='paused')start(turn,Date.now());else settings()};
+const tempos=[[1,0],[3,0],[5,0],[10,0],[15,0],[30,0],[2,1],[3,2],[5,3],[10,5],[15,10],[30,20]];
+const buttons=tempos.map(([m,b])=>{
+ let key=document.createElement('button');key.type='button';
+ key.textContent=b?m+' + '+b:m+' min';
+ key.onclick=()=>{$('#min').value=m;$('#sec').value=0;$('#inc').value=b;highlight()};
+ $('#quick').append(key);return key
+});
+function highlight(){buttons.forEach((key,i)=>{
+ let [m,b]=tempos[i];key.setAttribute('aria-pressed',String(+$('#min').value===m&&+$('#sec').value===0&&+$('#inc').value===b))
+})}
+$('form').oninput=highlight;
+function settings(){
+ stop();$('#min').value=Math.floor(prefs.seconds/60);$('#sec').value=prefs.seconds%60;$('#inc').value=prefs.bonus;
+ colors.forEach((s,i)=>s.value=prefs.colors[i]);
+ $('#info').textContent=state==='ready'?'První klepnutí spustí čas druhého hráče.':'Změnou času nebo bonusu začne nová partie. Samotná změna barev zachová časy.';
+ highlight();config.showModal();config.scrollTop=0
+}
+$('#settings').onclick=settings;
+$('#cancel').onclick=()=>config.close();
+$('form').onsubmit=e=>{
+ e.preventDefault();let seconds=60*Number($('#min').value)+Number($('#sec').value),bonus=Number($('#inc').value);
+ if(!seconds){$('#info').textContent='Zadej alespoň jednu sekundu.';return}
+ let change=seconds!==prefs.seconds||bonus!==prefs.bonus;
+ prefs={seconds,bonus,colors:colors.map(s=>s.value)};
+ try{localStorage.setItem('chessCz1',JSON.stringify(prefs))}catch{}
+ config.close();change?fresh():draw()
+};
+$('#reset').onclick=()=>{stop();if(state==='done')fresh();else if(state!=='ready')restart.showModal()};
+$('#no').onclick=()=>restart.close();$('#yes').onclick=()=>{restart.close();fresh()};
+document.addEventListener('visibilitychange',()=>{tick();awake()});
+fresh();setInterval(tick,50)
+</script></html>
