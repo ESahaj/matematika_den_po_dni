@@ -445,5 +445,60 @@ window.ULOHY = {
       "image": "obrazky/ec21c5aa03e37780a095ce00e54d1cfccc5543d3f3a66928e85d671ca759c351.webp",
       "imageAlt": "Třem bratrům je dohromady 99 let. Každé z dvojčat je o 40 % mladší než starší bratr."
     }
+  ],
+  "2026-12-17": [
+    {
+      "text": "Ve městě jsou tři střední školy.\nNa školu X se přihlásilo 450 žáků. Přihlášených žáků bylo o 150 % více než přijatých.\nNa školu Y se přihlásilo o 50 % více žáků než na školu X. Na školu Y bylo přijato 40 % přihlášených žáků.\nNa školu Z se přihlásilo 300 žáků, což je o třetinu žáků více, než na ni bylo přijato.",
+      "method": "Procenta, zlomky, trojčlenka a dělení na stejné díly.",
+      "steps": [
+        "Škola X – Co představuje 100 %? Kolika procentům tedy odpovídá 450 žáků? Dopočítej 100 %.",
+        "Škola Y – Co představuje 100 % v tomto případě? Vypočítej 40 %.",
+        "Škola Z – Přijatí představují 3 stejné díly. Přihlášených bylo o třetinu více, tedy 4 díly. Jestliže 4 díly odpovídají 300 žákům, kolik žáků představují 3 díly?"
+      ],
+      "result": "Škola X přijala 180 žáků, škola Y 270 žáků a škola Z 225 žáků.",
+      "testCode": "M9PID21C0T01",
+      "sourceUrl": "https://prijimacky.cermat.gov.cz/files/files/dokumenty/testova-zadani/4lete-mat/IT_2021/M9I_2021_TEST.pdf",
+      "questions": [
+        "Kolik žáků bylo přijato na školu X?",
+        "Kolik žáků bylo přijato na školu Y?",
+        "Kolik žáků bylo přijato na školu Z?"
+      ],
+      "image": "obrazky/4a2fc19fb56225514d307f46be70085b8bcc45b803c25789ce29562da6c1e7f6.webp",
+      "imageAlt": "Modré dílky znázorňují přihlášené žáky, zelené přijaté. Jeden dílek odpovídá u všech škol stejnému počtu žáků."
+    },
+    {
+      "text": "Celou plochu haly by uklidilo 10 nepřetržitě pracujících čisticích strojů společně za 12 hodin.\nKaždý čisticí stroj uklidí za tentýž čas stejně velkou část plochy.\nV sobotu pracovalo pouze 5 čisticích strojů a za 18 hodin uklidilo větší část plochy haly.\nZbývající plochu haly uklidily stroje v neděli.",
+      "method": "Nepřímá úměrnost, zlomky, procenta.",
+      "steps": [
+        "Jestliže 10 strojů uklidí celou halu za 12 hodin, za kolik hodin ji uklidí 5 strojů?",
+        "Jakou část celé haly uklidí 5 strojů za 18 hodin? Vyjádři ji zlomkem a převeď na procenta.",
+        "Celá plocha haly představuje 100 %. Kolik procent zbývalo uklidit v neděli?"
+      ],
+      "result": "V neděli uklidily stroje 25 % plochy haly.",
+      "testCode": "M9PID21C0T01",
+      "sourceUrl": "https://prijimacky.cermat.gov.cz/files/files/dokumenty/testova-zadani/4lete-mat/IT_2021/M9I_2021_TEST.pdf",
+      "questions": [
+        "Kolik procent plochy haly uklidily stroje v neděli?"
+      ],
+      "image": "obrazky/f0b6d64a7b203b520ae9ee25dd028b3850cace6e83a2927ea9c5b1c610efd1a7.webp",
+      "imageAlt": "Deset strojů uklidí celou halu za 12 hodin. V sobotu pracovalo pět strojů 18 hodin."
+    },
+    {
+      "text": "Obdélník ABCD je možné rozdělit na čtyři shodné čtverce v jedné řadě.\nV každém čtverci je tmavý kruh, který se dotýká všech stran tohoto čtverce.\nObvod jednoho tmavého kruhu je 𝑜 = π ⋅ 9 cm.",
+      "method": "Obvod kruhu, obvod obdélníku, geometrická úvaha.",
+      "steps": [
+        "Vzpomeň si na vzorec pro obvod kruhu o = π · d. Jaký je průměr jednoho kruhu?",
+        "Jak souvisí průměr kruhu s délkou strany čtverce? Urči délky stran obdélníku ABCD.",
+        "Použij vzorec pro obvod obdélníku o = 2 · (a + b)."
+      ],
+      "result": "Obvod obdélníku ABCD je 90 cm.",
+      "testCode": "M9PID21C0T01",
+      "sourceUrl": "https://prijimacky.cermat.gov.cz/files/files/dokumenty/testova-zadani/4lete-mat/IT_2021/M9I_2021_TEST.pdf",
+      "questions": [
+        "Jaký je obvod obdélníku ABCD?"
+      ],
+      "image": "obrazky/23a62c9e378f3ca18a9f280218c1730b83ab1a3b31679d970435a9f429efe9ea.webp",
+      "imageAlt": "Obdélník ABCD tvoří čtyři shodné čtverce vedle sebe. V každém je vepsaný kruh."
+    }
   ]
 };
